@@ -11,12 +11,12 @@
 <title>CMM.md — Congresul Mondial al Moldovenilor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@300;400;500;600&display=swap">
-<script src="content.js?v=cmm2"></script>
-<script src="numbers.js?v=cmm2"></script>
-<script src="congress.js?v=cmm2"></script>
-<script src="group.js?v=cmm2"></script>
-<script src="donate.js?v=cmm2"></script>
-<script src="image-slot.js?v=cmm2"></script>
+<script src="content.js?v=cmm3"></script>
+<script src="numbers.js?v=cmm3"></script>
+<script src="congress.js?v=cmm3"></script>
+<script src="group.js?v=cmm3"></script>
+<script src="donate.js?v=cmm3"></script>
+<script src="image-slot.js?v=cmm3"></script>
 <style>
 body{margin:0;background:#FBFAF8;color:#1A2440;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#A3182B;text-underline-offset:3px}
@@ -45,11 +45,13 @@ button,input,textarea{font-family:inherit}
       </nav>
     </sc-if>
     <div style="display:flex; align-items:center; gap:clamp(4px,1.4cqi,14px); margin-left:{{ langMargin }};">
+      <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
       <div role="group" aria-label="Language" style="display:flex; gap:2px;">
         <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
           <button onClick="{{ l.go }}" aria-pressed="{{ l.pressed }}" style="min-width:32px; min-height:36px; padding:0 4px; border:0; background:none; cursor:pointer; font-size:13px; font-weight:600; letter-spacing:.04em; color:{{ l.fg }}; text-decoration:{{ l.deco }}; text-underline-offset:6px; text-decoration-thickness:2px; text-decoration-color:{{ l.uline }};">{{ l.code }}</button>
         </sc-for>
       </div>
+      </sc-if>
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
         <button onClick="{{ goDonate }}" style="flex-shrink:0; white-space:nowrap; min-height:44px; padding:0 18px; border:1.5px solid {{ donBd }}; border-radius:2px; background:transparent; color:inherit; font-size:15px; font-weight:500; cursor:pointer;">♥ {{ t.don.nav }}</button>
       </sc-if>
@@ -68,6 +70,11 @@ button,input,textarea{font-family:inherit}
       <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
         <button onClick="{{ n.go }}" style="text-align:left; background:none; border:0; border-bottom:1px solid #E4E1DB; padding:18px 0; font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:600; color:#1A2440; cursor:pointer;">{{ n.label }}</button>
       </sc-for>
+      <div role="group" aria-label="Language" style="display:flex; gap:8px; margin-top:20px;">
+        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+          <button onClick="{{ l.go }}" aria-pressed="{{ l.pressed }}" style="flex:1; min-height:44px; border:1px solid #D9D5CE; border-radius:2px; background:{{ l.mbg }}; color:{{ l.mfg }}; cursor:pointer; font-size:15px; font-weight:600; letter-spacing:.04em;">{{ l.code }}</button>
+        </sc-for>
+      </div>
       <button onClick="{{ goDonate }}" style="margin-top:20px; min-height:52px; border:1.5px solid #A3182B; border-radius:2px; background:transparent; color:#A3182B; font-size:17px; font-weight:500; cursor:pointer;">♥ {{ t.don.nav }}</button>
       <button onClick="{{ goJoin }}" style="margin-top:10px; min-height:52px; border:0; border-radius:2px; background:#A3182B; color:#fff; font-size:17px; font-weight:500; cursor:pointer;">{{ t.join }}</button>
     </div>
@@ -840,7 +847,7 @@ class Component extends DCLogic {
       menu: st.menu && (mob || st.narrow), menuExpanded: st.menu ? 'true' : 'false', burgerPath: st.menu ? 'M3 1 L17 13 M17 1 L3 13' : 'M0 2 H20 M0 12 H20',
       toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
       navItems: ['home', 'about', 'congress', 'communities', 'numbers'].map(k => ({ label: t.nav[k], go: () => this.go(k), current: k === page ? 'page' : 'false', weight: k === page ? 600 : 400, line: k === page ? (clear ? '#FFFFFF' : C.blue) : 'transparent' })),
-      langs: ['ro', 'ru', 'en'].map(l => ({ code: l === 'ro' ? 'MD' : l.toUpperCase(), go: () => this.setState({ lang: l }), pressed: l === lang ? 'true' : 'false', fg: clear ? (l === lang ? '#FFFFFF' : 'rgba(255,255,255,.7)') : (l === lang ? C.ink : C.muted), uline: clear ? '#FFFFFF' : C.blue, deco: l === lang ? 'underline' : 'none' })),
+      langs: ['ro', 'ru', 'en'].map(l => ({ code: l === 'ro' ? 'MD' : l.toUpperCase(), mbg: l === lang ? '#1A2440' : 'transparent', mfg: l === lang ? '#fff' : '#1A2440', go: () => this.setState({ lang: l }), pressed: l === lang ? 'true' : 'false', fg: clear ? (l === lang ? '#FFFFFF' : 'rgba(255,255,255,.7)') : (l === lang ? C.ink : C.muted), uline: clear ? '#FFFFFF' : C.blue, deco: l === lang ? 'underline' : 'none' })),
       views: [['desktop', 'Desktop'], ['mobile', 'Mobile']].map(([k, l]) => ({ label: l, go: () => this.setState({ view: k, menu: false }), bg: k === view ? '#FFFFFF' : 'transparent', fg: k === view ? C.ink : '#FFFFFF' })),
       statsPrev: () => { const el = document.querySelector('.tm-scroll'); if (el) el.scrollBy({ left: -el.clientWidth * .8, behavior: 'smooth' }); },
       statsNext: () => { const el = document.querySelector('.tm-scroll'); if (el) el.scrollBy({ left: el.clientWidth * .8, behavior: 'smooth' }); },
@@ -855,7 +862,7 @@ class Component extends DCLogic {
       aboutPillars: t.about.pil.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       pillars: t.pillars.items.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       why: t.congress.why.map((w, i) => ({ ...w, n: '0' + (i + 1) })),
-      mapMini: `map.html?v=cmm2&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm2&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm2&theme=b&mode=choro&lang=${lang}`,
+      mapMini: `map.html?v=cmm3&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm3&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm3&theme=b&mode=choro&lang=${lang}`,
       mapRef: el => { this.mapEl = el; }, onMapLoad: () => this.postSel(),
       notJoined: !st.joined, joined: st.joined, onJoin: e => { e.preventDefault(); this.setState({ joined: true }); },
       notSent: !st.sent, sent: st.sent, onReg: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),
