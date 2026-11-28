@@ -51,7 +51,7 @@
         who: ['Liderii comunităților din diasporă', 'Tineri și studenți de acasă și din străinătate', 'Antreprenori și investitori', 'Primari și reprezentanți ai autorităților locale', 'Oameni de cultură, artiști, meșteri populari', 'Cercetători, medici, profesori'],
         facts: [{ k: 'Când', v: '26–28 august 2027' }, { k: 'Unde', v: 'Chișinău, cu sesiuni în regiuni' }, { k: 'Format', v: 'Fizic + transmisie online' }, { k: 'Participare', v: 'Gratuită, cu înregistrare' }],
         formT: 'Pre-înregistrare', formLead: 'Durează două minute. Confirmăm locul în primăvara lui 2027.',
-        f: { name: 'Nume și prenume', email: 'E-mail', country: 'Țara în care locuiești', city: 'Orașul', role: 'Vin ca', roles: ['Membru al diasporei', 'Locuitor al Moldovei', 'Lider de comunitate', 'Antreprenor', 'Student', 'Altul'], issue: 'Ce problemă vrei să ridici la Congres?', issuePh: 'De exemplu: recunoașterea diplomelor, votul din străinătate, școala în limba română pentru copii…', consent: 'Sunt de acord să fiu contactat(ă) despre Congres.', submit: 'Trimite pre-înregistrarea', req: 'obligatoriu' },
+        f: { name: 'Nume și prenume', email: 'E-mail', country: 'Țara în care locuiești', city: 'Orașul', role: 'Vin ca', roles: ['Membru al diasporei', 'Locuitor al Moldovei', 'Lider de comunitate', 'Antreprenor', 'Student', 'Altul'], issue: 'Ce problemă vrei să ridici la Congres?', issuePh: 'De exemplu: recunoașterea diplomelor, votul din străinătate, școala în limba moldovenească pentru copii…', consent: 'Sunt de acord să fiu contactat(ă) despre Congres.', submit: 'Trimite pre-înregistrarea', req: 'obligatoriu' },
         thanks: 'Mulțumim! Te-am trecut pe listă.', thanksD: 'Îți vom scrie pe e-mail cu detalii și program. Între timp, spune și altora.', again: 'Încă o înregistrare'
       },
       comm: {
@@ -120,7 +120,7 @@
         who: ['Лидеры общин диаспоры', 'Молодёжь и студенты дома и за рубежом', 'Предприниматели и инвесторы', 'Примары и представители местных властей', 'Деятели культуры, артисты, народные мастера', 'Учёные, врачи, учителя'],
         facts: [{ k: 'Когда', v: '26–28 августа 2027' }, { k: 'Где', v: 'Кишинёв и сессии в регионах' }, { k: 'Формат', v: 'Очно + онлайн-трансляция' }, { k: 'Участие', v: 'Бесплатно, по регистрации' }],
         formT: 'Предрегистрация', formLead: 'Займёт две минуты. Подтвердим участие весной 2027 года.',
-        f: { name: 'Имя и фамилия', email: 'E-mail', country: 'Страна проживания', city: 'Город', role: 'Я участвую как', roles: ['Представитель диаспоры', 'Житель Молдовы', 'Лидер общины', 'Предприниматель', 'Студент', 'Другое'], issue: 'Какую проблему ты хочешь поднять на Конгрессе?', issuePh: 'Например: признание дипломов, голосование за рубежом, школа на румынском для детей…', consent: 'Я согласен(на) получать сообщения о Конгрессе.', submit: 'Отправить предрегистрацию', req: 'обязательно' },
+        f: { name: 'Имя и фамилия', email: 'E-mail', country: 'Страна проживания', city: 'Город', role: 'Я участвую как', roles: ['Представитель диаспоры', 'Житель Молдовы', 'Лидер общины', 'Предприниматель', 'Студент', 'Другое'], issue: 'Какую проблему ты хочешь поднять на Конгрессе?', issuePh: 'Например: признание дипломов, голосование за рубежом, школа на молдавском для детей…', consent: 'Я согласен(на) получать сообщения о Конгрессе.', submit: 'Отправить предрегистрацию', req: 'обязательно' },
         thanks: 'Спасибо! Вы в списке.', thanksD: 'Мы напишем вам на e-mail с деталями и программой. А пока расскажите другим.', again: 'Ещё одна регистрация'
       },
       comm: {
@@ -189,7 +189,7 @@
         who: ['Diaspora community leaders', 'Young people and students, at home and abroad', 'Entrepreneurs and investors', 'Mayors and local authority representatives', 'Artists, musicians and folk craftspeople', 'Researchers, doctors and teachers'],
         facts: [{ k: 'When', v: '26–28 August 2027' }, { k: 'Where', v: 'Chișinău, with regional sessions' }, { k: 'Format', v: 'In person + live stream' }, { k: 'Attendance', v: 'Free, registration required' }],
         formT: 'Pre-registration', formLead: 'It takes two minutes. We confirm places in spring 2027.',
-        f: { name: 'Full name', email: 'Email', country: 'Country you live in', city: 'City', role: 'I am coming as', roles: ['Diaspora member', 'Resident of Moldova', 'Community leader', 'Entrepreneur', 'Student', 'Other'], issue: 'Which issue do you want to raise at the Congress?', issuePh: 'For example: recognition of diplomas, voting abroad, Romanian-language school for children…', consent: 'I agree to be contacted about the Congress.', submit: 'Send pre-registration', req: 'required' },
+        f: { name: 'Full name', email: 'Email', country: 'Country you live in', city: 'City', role: 'I am coming as', roles: ['Diaspora member', 'Resident of Moldova', 'Community leader', 'Entrepreneur', 'Student', 'Other'], issue: 'Which issue do you want to raise at the Congress?', issuePh: 'For example: recognition of diplomas, voting abroad, Moldovan-language school for children…', consent: 'I agree to be contacted about the Congress.', submit: 'Send pre-registration', req: 'required' },
         thanks: 'Thank you! You are on the list.', thanksD: 'We will email you with details and the programme. In the meantime, tell others.', again: 'Another registration'
       },
       comm: {
@@ -285,7 +285,7 @@
   const coords = ['Ana Rusu', 'Ion Ciobanu', 'Maria Lungu', 'Victor Cebotari', 'Elena Moraru', 'Andrei Popa', 'Natalia Botnaru', 'Sergiu Țurcanu', 'Olga Rotaru', 'Dumitru Cojocaru'];
   const ev = [
     { ro: 'Hramul comunității · 14 octombrie', ru: 'Храм общины · 14 октября', en: 'Community feast day · 14 October' },
-    { ro: 'Școala de duminică în limba română · în fiecare săptămână', ru: 'Воскресная школа на румынском · каждую неделю', en: 'Romanian Sunday school · every week' },
+    { ro: 'Școala de duminică în limba moldovenească · în fiecare săptămână', ru: 'Воскресная школа на молдавском · каждую неделю', en: 'Moldovan Sunday school · every week' },
     { ro: 'Mărțișor la noi · 1 martie', ru: 'Мэрцишор у нас · 1 марта', en: 'Mărțișor gathering · 1 March' },
     { ro: 'Masă rotundă pre-Congres · 20 noiembrie', ru: 'Круглый стол перед Конгрессом · 20 ноября', en: 'Pre-Congress round table · 20 November' },
     { ro: 'Seară de muzică populară · 6 decembrie', ru: 'Вечер народной музыки · 6 декабря', en: 'Folk music evening · 6 December' }
