@@ -11,18 +11,20 @@
 <title>CMM.md — Congresul Mondial al Moldovenilor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@300;400;500;600&display=swap">
-<script src="content.js?v=cmm4"></script>
-<script src="numbers.js?v=cmm4"></script>
-<script src="congress.js?v=cmm4"></script>
-<script src="group.js?v=cmm4"></script>
-<script src="donate.js?v=cmm4"></script>
-<script src="image-slot.js?v=cmm4"></script>
+<script src="content.js?v=cmm5"></script>
+<script src="numbers.js?v=cmm5"></script>
+<script src="congress.js?v=cmm5"></script>
+<script src="group.js?v=cmm5"></script>
+<script src="donate.js?v=cmm5"></script>
+<script src="blog.js?v=cmm5"></script>
+<script src="image-slot.js?v=cmm5"></script>
 <style>
 body{margin:0;background:#FBFAF8;color:#1A2440;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#A3182B;text-underline-offset:3px}
 a:hover{color:#C8102E}
 *{box-sizing:border-box}
 button,input,textarea{font-family:inherit}
+.cmm-drop::first-letter{float:left;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:4.6em;line-height:.82;padding:6px 12px 0 0;color:#A3182B}
 .tm-scroll{scrollbar-width:thin;scrollbar-color:#A3182B #E4E1DB}
 .tm-scroll::-webkit-scrollbar{height:4px}.tm-scroll::-webkit-scrollbar-track{background:#E4E1DB}.tm-scroll::-webkit-scrollbar-thumb{background:#A3182B}
 </style>
@@ -738,6 +740,236 @@ button,input,textarea{font-family:inherit}
     </div>
   </section>
 </sc-if>
+<sc-if value="{{ isBlog }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Blog · Intro" style="background:#FBFAF8;">
+    <div style="max-width:1320px; margin:0 auto; padding:clamp(56px,8cqi,112px) clamp(20px,4cqi,56px) clamp(32px,4cqi,56px); display:flex; flex-direction:column; gap:28px;">
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr)); gap:20px 64px; align-items:end;">
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div style="font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#555E72;">{{ t.blog.eyebrow }}</div>
+          <h1 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(46px,6cqi,96px); line-height:.95; letter-spacing:-.02em; text-wrap:balance;">{{ t.blog.title }}</h1>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <p style="margin:0; font-size:18px; line-height:1.6; color:#353E52; font-weight:300; text-wrap:pretty;">{{ t.blog.lead }}</p>
+          <span style="font-size:13px; color:#8A8F97;">{{ t.blog.demo }}</span>
+        </div>
+      </div>
+      <div role="tablist" style="display:flex; flex-wrap:wrap; gap:8px; padding-top:8px; border-top:1px solid #E4E1DB;">
+        <sc-for list="{{ blogTabs }}" as="b" hint-placeholder-count="4">
+          <button role="tab" onClick="{{ b.go }}" aria-selected="{{ b.pressed }}" style="min-height:40px; padding:0 18px; border:1px solid {{ b.border }}; border-radius:999px; background:{{ b.bg }}; color:{{ b.fg }}; font-size:14px; font-weight:500; cursor:pointer;">{{ b.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <sc-if value="{{ blogIsAll }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Blog · Featured" style="background:#FBFAF8;">
+      <div style="max-width:1320px; margin:0 auto; padding:0 clamp(20px,4cqi,56px) clamp(56px,7cqi,96px);">
+        <button onClick="{{ blogFeat.go }}" style="width:100%; text-align:left; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:0; padding:0; border:0; background:#1A2440; color:#fff; cursor:pointer; border-radius:2px; overflow:hidden;">
+          <div style="position:relative; min-height:clamp(260px,32cqi,460px); background:{{ blogFeat.bg }};">
+            <span style="position:absolute; left:16px; bottom:16px; padding:5px 10px; background:rgba(26,36,64,.8); color:#fff; font-size:11px; letter-spacing:.06em; border-radius:2px;">{{ blogFeat.aiL }}</span>
+          </div>
+          <div style="display:flex; flex-direction:column; justify-content:flex-end; gap:18px; padding:clamp(28px,4cqi,56px);">
+            <div style="font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F0B323;">{{ blogFeat.typeL }} · {{ blogFeat.readL }}</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(36px,4.2cqi,64px); line-height:1; letter-spacing:-.015em; text-wrap:balance;">{{ blogFeat.title }}</div>
+            <div style="font-size:17px; line-height:1.6; color:#D5D8DD; font-weight:300; text-wrap:pretty;">{{ blogFeat.lead }}</div>
+            <span style="font-size:15px; font-weight:500; color:#F0B323;">{{ t.blog.read }} →</span>
+          </div>
+        </button>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ blogShowNews }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Blog · News" style="background:#FFFFFF; border-top:1px solid #E4E1DB;">
+      <div style="max-width:1320px; margin:0 auto; padding:clamp(56px,7cqi,96px) clamp(20px,4cqi,56px); display:flex; flex-direction:column; gap:36px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 24px;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4cqi,56px); line-height:1; letter-spacing:-.015em;">{{ t.blog.tabs.news }}</h2>
+            <span style="font-size:16px; color:#555E72;">{{ t.blog.secD.news }}</span>
+          </div>
+          <sc-if value="{{ blogIsAll }}" hint-placeholder-val="{{ true }}"><button onClick="{{ blogAllNews }}" style="min-height:44px; padding:0; border:0; background:none; color:#A3182B; font-size:15px; font-weight:500; cursor:pointer;">{{ t.blog.allOf.news }} →</button></sc-if>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:40px 32px;">
+          <sc-for list="{{ blogNews }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.go }}" style="text-align:left; display:flex; flex-direction:column; gap:14px; padding:20px 0 0; border:0; border-top:2px solid #1A2440; background:none; color:#1A2440; cursor:pointer;" style-hover="border-top-color:#A3182B;">
+              <div style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#555E72;"><span style="width:7px; height:7px; background:#A3182B; transform:rotate(45deg);"></span>{{ c.dateL }}</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(25px,2.2cqi,30px); line-height:1.08; text-wrap:balance;">{{ c.title }}</div>
+              <div style="font-size:15px; line-height:1.6; color:#353E52; text-wrap:pretty;">{{ c.lead }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ blogShowPress }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Blog · Press" style="background:#FBFAF8; border-top:1px solid #E4E1DB;">
+      <div style="max-width:1320px; margin:0 auto; padding:clamp(56px,7cqi,96px) clamp(20px,4cqi,56px); display:flex; flex-direction:column; gap:36px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 24px;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4cqi,56px); line-height:1; letter-spacing:-.015em;">{{ t.blog.tabs.press }}</h2>
+            <span style="font-size:16px; color:#555E72;">{{ t.blog.secD.press }}</span>
+          </div>
+          <sc-if value="{{ blogIsAll }}" hint-placeholder-val="{{ true }}"><button onClick="{{ blogAllPress }}" style="min-height:44px; padding:0; border:0; background:none; color:#A3182B; font-size:15px; font-weight:500; cursor:pointer;">{{ t.blog.allOf.press }} →</button></sc-if>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:40px 32px;">
+          <sc-for list="{{ blogPress }}" as="c" hint-placeholder-count="3">
+            <button onClick="{{ c.go }}" style="text-align:left; display:flex; flex-direction:column; gap:14px; padding:0; border:0; background:none; color:#1A2440; cursor:pointer;">
+              <div style="position:relative; aspect-ratio:3/2; background:{{ c.bg }}; border-radius:2px;">
+                <span style="position:absolute; left:12px; top:12px; padding:4px 9px; background:#fff; color:#A3182B; font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; border-radius:2px;">{{ c.typeL }}</span>
+              </div>
+              <div style="font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#555E72;">{{ c.place }} · {{ c.dateL }}</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(24px,2cqi,28px); line-height:1.1; text-wrap:balance;">{{ c.title }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+
+  <sc-if value="{{ blogShowHist }}" hint-placeholder-val="{{ true }}">
+    <section data-screen-label="Blog · History" style="background:#1A2440; color:#fff;">
+      <div style="max-width:1320px; margin:0 auto; padding:clamp(56px,7cqi,96px) clamp(20px,4cqi,56px); display:flex; flex-direction:column; gap:36px;">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 24px;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <h2 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(34px,4cqi,56px); line-height:1; letter-spacing:-.015em;">{{ t.blog.tabs.hist }}</h2>
+            <span style="font-size:16px; color:#C9CDD3;">{{ t.blog.secD.hist }}</span>
+          </div>
+          <sc-if value="{{ blogIsAll }}" hint-placeholder-val="{{ true }}"><button onClick="{{ blogAllHist }}" style="min-height:44px; padding:0; border:0; background:none; color:#F0B323; font-size:15px; font-weight:500; cursor:pointer;">{{ t.blog.allOf.hist }} →</button></sc-if>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:40px 32px;">
+          <sc-for list="{{ blogHist }}" as="c" hint-placeholder-count="2">
+            <button onClick="{{ c.go }}" style="text-align:left; display:flex; flex-direction:column; gap:16px; padding:0; border:0; background:none; color:#fff; cursor:pointer;">
+              <div style="position:relative; aspect-ratio:4/3; background:{{ c.bg }}; border-radius:2px;">
+                <span style="position:absolute; left:12px; bottom:12px; padding:4px 9px; background:rgba(26,36,64,.8); color:#fff; font-size:11px; letter-spacing:.06em; border-radius:2px;">AI</span>
+              </div>
+              <div style="font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F0B323;">{{ c.readL }}</div>
+              <div style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(28px,2.6cqi,36px); line-height:1.02; text-wrap:balance;">{{ c.title }}</div>
+              <div style="font-size:15px; line-height:1.6; color:#C9CDD3; font-weight:300; text-wrap:pretty;">{{ c.lead }}</div>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ isPost }}" hint-placeholder-val="{{ false }}">
+  <sc-if value="{{ pNews }}" hint-placeholder-val="{{ false }}">
+    <article data-screen-label="Post · News" style="background:#FBFAF8;">
+      <div style="max-width:780px; margin:0 auto; padding:clamp(48px,7cqi,104px) clamp(20px,4cqi,40px) clamp(56px,7cqi,96px); display:flex; flex-direction:column; gap:28px;">
+        <button onClick="{{ goBlog }}" style="align-self:flex-start; background:none; border:0; padding:0; cursor:pointer; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#555E72;">← {{ t.blog.back }}</button>
+        <div style="display:flex; align-items:center; gap:10px; font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#555E72;"><span style="width:7px; height:7px; background:#A3182B; transform:rotate(45deg);"></span>{{ post.typeL }} · {{ post.dateL }}</div>
+        <h1 style="margin:-8px 0 0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(40px,5cqi,68px); line-height:1; letter-spacing:-.015em; text-wrap:balance;">{{ post.title }}</h1>
+        <p style="margin:0; padding-left:20px; border-left:3px solid #A3182B; font-size:20px; line-height:1.55; color:#1A2440; text-wrap:pretty;">{{ post.lead }}</p>
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <sc-for list="{{ post.body }}" as="para" hint-placeholder-count="2"><p style="margin:0; font-size:18px; line-height:1.75; color:#353E52; text-wrap:pretty;">{{ para }}</p></sc-for>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; padding-top:20px; border-top:1px solid #E4E1DB; font-size:14px;">
+          <span style="font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#555E72;">{{ t.blog.share }}</span>
+          <a href="#">Facebook</a><a href="#">Telegram</a><a href="#">WhatsApp</a>
+          <button onClick="{{ copyLink }}" style="background:none; border:0; padding:0; cursor:pointer; color:#A3182B; font-size:14px; text-decoration:underline; text-underline-offset:3px;">{{ copyLbl }}</button>
+        </div>
+      </div>
+    </article>
+  </sc-if>
+
+  <sc-if value="{{ pPress }}" hint-placeholder-val="{{ false }}">
+    <article data-screen-label="Post · Press" style="background:#FBFAF8;">
+      <div style="max-width:1120px; margin:0 auto; padding:clamp(48px,7cqi,104px) clamp(20px,4cqi,56px) 0; display:flex; flex-direction:column; gap:26px;">
+        <button onClick="{{ goBlog }}" style="align-self:flex-start; background:none; border:0; padding:0; cursor:pointer; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#555E72;">← {{ t.blog.back }}</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px;">
+          <span style="padding:6px 12px; border:1.5px solid #A3182B; color:#A3182B; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; border-radius:2px;">{{ post.typeL }}</span>
+          <span style="font-size:14px; color:#555E72;">{{ post.place }} · {{ post.dateL }}</span>
+        </div>
+        <h1 style="margin:0; max-width:18em; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(38px,4.8cqi,66px); line-height:1.02; letter-spacing:-.015em; text-wrap:balance;">{{ post.title }}</h1>
+        <p style="margin:0; max-width:40em; font-size:20px; line-height:1.55; color:#353E52; text-wrap:pretty;">{{ post.lead }}</p>
+        <figure style="margin:8px 0 0; display:flex; flex-direction:column; gap:10px;">
+          <div style="aspect-ratio:16/9; background:{{ post.bg }}; border-radius:2px;"></div>
+          <figcaption style="font-size:13px; color:#555E72;">{{ t.blog.photo }}: {{ post.caption }}</figcaption>
+        </figure>
+      </div>
+      <div style="max-width:1120px; margin:0 auto; padding:clamp(32px,4cqi,56px) clamp(20px,4cqi,56px) clamp(56px,7cqi,96px); display:grid; grid-template-columns:{{ pressCols }}; gap:48px 64px; align-items:start;">
+        <div style="display:flex; flex-direction:column; gap:20px;">
+          <p style="margin:0; font-size:18px; line-height:1.75; color:#353E52;"><b style="color:#1A2440;">{{ post.place }}, {{ post.dateL }}.</b> {{ post.bFirst }}</p>
+          <sc-for list="{{ post.bRest }}" as="para" hint-placeholder-count="2"><p style="margin:0; font-size:18px; line-height:1.75; color:#353E52; text-wrap:pretty;">{{ para }}</p></sc-for>
+          <div style="text-align:center; padding:12px 0; font-size:13px; letter-spacing:.3em; color:#555E72;">###</div>
+          <div style="padding:28px; background:#FFFFFF; border:1px solid #E4E1DB; display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#1A2440;">{{ t.blog.aboutT }}</div>
+            <p style="margin:0; font-size:15px; line-height:1.65; color:#353E52;">{{ t.blog.about }}</p>
+          </div>
+        </div>
+        <aside style="position:sticky; top:120px; display:flex; flex-direction:column; gap:16px;">
+          <div style="padding:24px; background:#1A2440; color:#fff; display:flex; flex-direction:column; gap:8px; border-radius:2px;">
+            <div style="font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#F0B323;">{{ t.blog.contactT }}</div>
+            <div style="font-size:16px; font-weight:500; margin-top:4px;">{{ t.blog.contactN }}</div>
+            <a href="mailto:presa@cmm.md" style="color:#fff;">presa@cmm.md</a>
+            <span style="color:#C9CDD3; font-size:15px;">+373 XX XXX XXX</span>
+          </div>
+          <a href="#" style="display:flex; align-items:center; justify-content:center; min-height:48px; border:1.5px solid #A3182B; border-radius:2px; color:#A3182B; font-size:15px; font-weight:500; text-decoration:none;">↓ {{ t.blog.pdf }}</a>
+          <div style="display:flex; flex-wrap:wrap; gap:8px 16px; font-size:14px; padding-top:8px;">
+            <span style="width:100%; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#555E72;">{{ t.blog.share }}</span>
+            <a href="#">Facebook</a><a href="#">Telegram</a><a href="#">WhatsApp</a>
+            <button onClick="{{ copyLink }}" style="background:none; border:0; padding:0; cursor:pointer; color:#A3182B; font-size:14px; text-decoration:underline; text-underline-offset:3px;">{{ copyLbl }}</button>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </sc-if>
+
+  <sc-if value="{{ pHist }}" hint-placeholder-val="{{ false }}">
+    <article data-screen-label="Post · History">
+      <div style="position:relative; min-height:{{ histHeroH }}; display:flex; align-items:flex-end; color:#fff; background:{{ post.bg }};">
+        <div aria-hidden="true" style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(18,20,26,.35) 0%, rgba(18,20,26,.05) 35%, rgba(18,20,26,.85) 100%);"></div>
+        <div style="position:relative; width:100%; max-width:1320px; margin:0 auto; padding:clamp(40px,6cqi,88px) clamp(20px,4cqi,56px); display:flex; flex-direction:column; gap:20px;">
+          <button onClick="{{ goBlog }}" style="align-self:flex-start; background:none; border:0; padding:0; cursor:pointer; font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.85);">← {{ t.blog.back }}</button>
+          <div style="font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#F0B323;">{{ post.typeL }} · {{ post.readL }}</div>
+          <h1 style="margin:0; max-width:14em; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(46px,6.4cqi,104px); line-height:.95; letter-spacing:-.02em; text-wrap:balance;">{{ post.title }}</h1>
+          <p style="margin:0; max-width:36em; font-size:19px; line-height:1.55; color:rgba(255,255,255,.9); font-weight:300; text-wrap:pretty;">{{ post.lead }}</p>
+        </div>
+        <span style="position:absolute; right:clamp(16px,3cqi,40px); top:20px; padding:5px 10px; background:rgba(26,36,64,.75); color:#fff; font-size:11px; letter-spacing:.06em; border-radius:2px;">{{ t.blog.ai }}</span>
+      </div>
+      <div style="background:#FBFAF8;">
+        <div style="max-width:760px; margin:0 auto; padding:clamp(40px,5cqi,72px) clamp(20px,4cqi,40px) clamp(56px,7cqi,96px); display:flex; flex-direction:column; gap:24px;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px 18px; padding-bottom:20px; border-bottom:1px solid #E4E1DB; font-size:14px; color:#555E72;"><span>{{ t.blog.by }}: <b style="color:#1A2440; font-weight:500;">{{ post.author }}</b></span><span>{{ post.dateL }}</span></div>
+          <p class="cmm-drop" style="margin:0; font-size:19px; line-height:1.8; color:#353E52; text-wrap:pretty;">{{ post.bFirst }}</p>
+          <sc-for list="{{ post.b1 }}" as="para" hint-placeholder-count="1"><p style="margin:0; font-size:19px; line-height:1.8; color:#353E52; text-wrap:pretty;">{{ para }}</p></sc-for>
+          <blockquote style="margin:16px 0; padding:8px 0 8px 28px; border-left:3px solid #F0B323; font-family:'Cormorant Garamond',serif; font-style:italic; font-weight:500; font-size:clamp(28px,3cqi,38px); line-height:1.2; color:#1A2440; text-wrap:balance;">{{ post.quote }}</blockquote>
+          <sc-for list="{{ post.b2 }}" as="para" hint-placeholder-count="2"><p style="margin:0; font-size:19px; line-height:1.8; color:#353E52; text-wrap:pretty;">{{ para }}</p></sc-for>
+          <div style="margin-top:16px; padding-top:20px; border-top:2px solid #1A2440; display:flex; flex-direction:column; gap:10px;">
+            <div style="font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#1A2440;">{{ t.blog.srcT }}</div>
+            <sc-for list="{{ post.sources }}" as="s" hint-placeholder-count="2"><div style="font-size:14px; line-height:1.5; color:#555E72;">— {{ s }}</div></sc-for>
+            <div style="font-size:13px; color:#8A8F97; margin-top:6px;">{{ t.blog.ai }}: {{ post.caption }}</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; font-size:14px;">
+            <span style="font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#555E72;">{{ t.blog.share }}</span>
+            <a href="#">Facebook</a><a href="#">Telegram</a><a href="#">WhatsApp</a>
+            <button onClick="{{ copyLink }}" style="background:none; border:0; padding:0; cursor:pointer; color:#A3182B; font-size:14px; text-decoration:underline; text-underline-offset:3px;">{{ copyLbl }}</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </sc-if>
+
+  <section data-screen-label="Post · More" style="background:{{ moreBg }}; color:{{ moreInk }}; border-top:1px solid #E4E1DB;">
+    <div style="max-width:1320px; margin:0 auto; padding:clamp(56px,7cqi,96px) clamp(20px,4cqi,56px); display:flex; flex-direction:column; gap:28px;">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:12px 24px;">
+        <h2 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(32px,3.6cqi,48px); line-height:1; letter-spacing:-.015em;">{{ post.moreT }}</h2>
+        <button onClick="{{ goBlogType }}" style="min-height:44px; padding:0; border:0; background:none; color:{{ moreAcc }}; font-size:15px; font-weight:500; cursor:pointer;">{{ post.allT }} →</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); gap:32px;">
+        <sc-for list="{{ post.more }}" as="c" hint-placeholder-count="3">
+          <button onClick="{{ c.go }}" style="text-align:left; display:flex; flex-direction:column; gap:12px; padding:18px 0 0; border:0; border-top:2px solid {{ moreAcc }}; background:none; color:inherit; cursor:pointer;">
+            <sc-if value="{{ c.hasImg }}" hint-placeholder-val="{{ false }}"><div style="aspect-ratio:3/2; background:{{ c.bg }}; border-radius:2px; margin-bottom:4px;"></div></sc-if>
+            <div style="font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:{{ moreMuted }};">{{ c.dateL }}</div>
+            <div style="font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(24px,2.2cqi,28px); line-height:1.1; text-wrap:balance;">{{ c.title }}</div>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
 </main>
 
 <footer data-screen-label="Footer" style="background:#FBFAF8; border-top:1px solid #1A2440;">
@@ -794,7 +1026,7 @@ class Component extends DCLogic {
     if (!window.TM) this.poll = setInterval(() => { if (window.TM) { clearInterval(this.poll); this.setState({ ready: true }); } }, 50);
     this.onMsg = e => { if (e.data && e.data.type === 'tm-pick') this.setState({ sel: e.data.id }); };
     window.addEventListener('message', this.onMsg);
-    this.onResize = () => { const n = window.innerWidth < 1100; if (n !== this.state.narrow) this.setState({ narrow: n }); };
+    this.onResize = () => { const n = window.innerWidth < 1360; if (n !== this.state.narrow) this.setState({ narrow: n }); };
     window.addEventListener('resize', this.onResize); this.onResize();
     this.onScroll = () => { const sc = window.scrollY > 40; if (sc !== this.state.scrolled) this.setState({ scrolled: sc }); };
     window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
@@ -809,12 +1041,52 @@ class Component extends DCLogic {
     if (ps.sel !== this.state.sel) this.postSel();
   }
   postSel() { if (this.mapEl && this.mapEl.contentWindow) this.mapEl.contentWindow.postMessage({ type: 'tm-select', id: this.state.sel }, '*'); }
+  openPost(id) { this.setState({ page: 'post', post: id, menu: false, copied: null }); setTimeout(() => window.scrollTo({ top: 0 }), 30); }
   go(page, hash) {
     this.setState({ page, menu: false });
     setTimeout(() => {
       const el = hash && document.getElementById(hash);
       window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 20 : 0, behavior: el ? 'smooth' : 'auto' });
     }, 30);
+  }
+  blogVals(t, lang, loc, page, narrow) {
+    const B = window.TM.BLOG || [], bt = t.blog, st = this.state;
+    if (!bt) return {};
+    const PAT = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44'%3E%3Cpath d='M22 2 L42 22 L22 42 L2 22Z M22 12 L32 22 L22 32 L12 22Z' fill='none' stroke='rgba(255,255,255,.13)' stroke-width='1.2'/%3E%3C/svg%3E\")";
+    const IMG = {
+      photo: "url('img/hero-moldova.jpg') center 60% / cover no-repeat, #2B2A26",
+      0: 'radial-gradient(120% 90% at 30% 20%, #8C93A3 0%, #4A5264 55%, #2A3040 100%)',
+      1: 'radial-gradient(120% 90% at 70% 30%, #9A968E 0%, #5B5A57 55%, #303236 100%)',
+      2: 'radial-gradient(120% 90% at 40% 70%, #7F8AA0 0%, #46506A 55%, #262D3E 100%)',
+      3: PAT + ', linear-gradient(160deg, #9B6A36 0%, #5A3519 60%, #2E1A0C 100%)',
+      4: PAT + ', linear-gradient(160deg, #C23A47 0%, #8A1424 55%, #3E0710 100%)'
+    };
+    const dfmt = d => new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+    const card = p => { const x = p[lang]; return { id: p.id, title: x.title, lead: x.lead, place: x.place || '', typeL: bt.type[p.type], dateL: dfmt(p.date), readL: p.read + ' ' + bt.min, bg: IMG[p.img] || 'transparent', hasImg: p.img !== undefined, aiL: bt.ai, go: () => this.openPost(p.id) }; };
+    const by = k => B.filter(p => p.type === k);
+    const ft = st.btype || 'all', all = ft === 'all';
+    const setT = k => () => this.setState({ btype: k });
+    const v = {
+      blogTabs: ['all', 'news', 'press', 'hist'].map(k => ({ label: bt.tabs[k], go: setT(k), pressed: k === ft ? 'true' : 'false', bg: k === ft ? '#1A2440' : 'transparent', fg: k === ft ? '#fff' : '#1A2440', border: k === ft ? '#1A2440' : '#C9C6C0' })),
+      blogIsAll: all, blogShowNews: all || ft === 'news', blogShowPress: all || ft === 'press', blogShowHist: all || ft === 'hist',
+      blogAllNews: setT('news'), blogAllPress: setT('press'), blogAllHist: setT('hist'),
+      blogFeat: card(B.find(p => p.id === 'h1')),
+      blogNews: by('news').map(card), blogPress: by('press').slice(0, all ? 3 : 99).map(card),
+      blogHist: by('hist').filter(p => !all || p.id !== 'h1').map(card),
+      goBlog: () => this.go('blog'), pressCols: narrow ? '1fr' : 'minmax(0,1fr) 300px', histHeroH: narrow ? '520px' : 'min(calc(100vh - 96px), 760px)',
+      copyLbl: st.copied === 'link' ? bt.copied : bt.copy,
+      copyLink: () => { try { navigator.clipboard.writeText(location.href.split('#')[0] + '#' + st.post).then(() => this.setState({ copied: 'link' }), () => {}); } catch (e) {} },
+      pNews: false, pPress: false, pHist: false, post: {}
+    };
+    if (page === 'post') {
+      const p = B.find(x => x.id === st.post) || B[0], x = p[lang], c = card(p), dark = p.type === 'hist';
+      v.pNews = p.type === 'news'; v.pPress = p.type === 'press'; v.pHist = dark;
+      v.post = { ...c, caption: x.caption, author: x.author, body: x.body, bFirst: x.body[0], bRest: x.body.slice(1), b1: x.body.slice(1, 2), b2: x.body.slice(2), quote: x.quote, sources: x.sources || [],
+        moreT: bt.more[p.type], allT: bt.allOf[p.type], more: by(p.type).filter(q => q.id !== p.id).slice(0, 3).map(card) };
+      v.goBlogType = () => { this.setState({ btype: p.type }); this.go('blog'); };
+      v.moreBg = dark ? '#1A2440' : '#FFFFFF'; v.moreInk = dark ? '#FFFFFF' : '#1A2440'; v.moreAcc = dark ? '#F0B323' : '#A3182B'; v.moreMuted = dark ? '#C9CDD3' : '#555E72';
+    }
+    return v;
   }
   renderVals() {
     if (!window.TM) return {};
@@ -840,13 +1112,14 @@ class Component extends DCLogic {
       donBd: clear ? 'rgba(255,255,255,.7)' : '#A3182B',
       hdrBg: clear ? 'transparent' : '#FBFAF8', hdrBorder: clear ? 'rgba(255,255,255,.18)' : '#E4E1DB', hdrShadow: clear || !st.scrolled ? 'none' : '0 6px 24px rgba(31,35,40,.08)', hdrInk: clear ? '#FFFFFF' : C.ink,
       heroMinH: mob ? '600px' : 'min(calc(100vh - 96px), 820px)', remitSrc: t.stats.items[3].s,
-      isHome: page === 'home', isAbout: page === 'about', isGroup: page === 'group', isDonate: page === 'donate', isCongress: page === 'congress', isCommunities: page === 'communities', isNumbers: page === 'numbers',
+      isHome: page === 'home', isAbout: page === 'about', isGroup: page === 'group', isDonate: page === 'donate', isCongress: page === 'congress', isCommunities: page === 'communities', isNumbers: page === 'numbers', isBlog: page === 'blog', isPost: page === 'post',
       isMobile: mob || this.state.narrow, isDesktop: !mob && !this.state.narrow, langMargin: (mob || st.narrow) ? 'auto' : '0', ornament: p.ornament !== false,
       outerBg: mob ? '#D9D7D2' : '#FBFAF8', outerPad: mob ? '32px 16px 80px' : '0', frameMax: mob ? '390px' : 'none',
       frameShadow: mob ? '0 24px 60px rgba(31,35,40,.22)' : 'none', frameRadius: mob ? '28px' : '0',
       menu: st.menu && (mob || st.narrow), menuExpanded: st.menu ? 'true' : 'false', burgerPath: st.menu ? 'M3 1 L17 13 M17 1 L3 13' : 'M0 2 H20 M0 12 H20',
       toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
-      navItems: ['home', 'about', 'congress', 'communities', 'numbers'].map(k => ({ label: t.nav[k], go: () => this.go(k), current: k === page ? 'page' : 'false', weight: k === page ? 600 : 400, line: k === page ? (clear ? '#FFFFFF' : C.blue) : 'transparent' })),
+      navItems: ['home', 'about', 'congress', 'communities', 'numbers', 'blog'].map(k => { const on = k === page || (k === 'blog' && page === 'post'); return { label: t.nav[k], go: () => this.go(k), current: on ? 'page' : 'false', weight: on ? 600 : 400, line: on ? (clear ? '#FFFFFF' : C.blue) : 'transparent' }; }),
+      ...this.blogVals(t, lang, loc, page, mob || st.narrow),
       langs: ['ro', 'ru', 'en'].map(l => ({ code: l === 'ro' ? 'MD' : l.toUpperCase(), mbg: l === lang ? '#1A2440' : 'transparent', mfg: l === lang ? '#fff' : '#1A2440', go: () => this.setState({ lang: l }), pressed: l === lang ? 'true' : 'false', fg: clear ? (l === lang ? '#FFFFFF' : 'rgba(255,255,255,.7)') : (l === lang ? C.ink : C.muted), uline: clear ? '#FFFFFF' : C.blue, deco: l === lang ? 'underline' : 'none' })),
       views: [['desktop', 'Desktop'], ['mobile', 'Mobile']].map(([k, l]) => ({ label: l, go: () => this.setState({ view: k, menu: false }), bg: k === view ? '#FFFFFF' : 'transparent', fg: k === view ? C.ink : '#FFFFFF' })),
       statsPrev: () => { const el = document.querySelector('.tm-scroll'); if (el) el.scrollBy({ left: -el.clientWidth * .8, behavior: 'smooth' }); },
@@ -862,7 +1135,7 @@ class Component extends DCLogic {
       aboutPillars: t.about.pil.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       pillars: t.pillars.items.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       why: t.congress.why.map((w, i) => ({ ...w, n: '0' + (i + 1) })),
-      mapMini: `map.html?v=cmm4&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm4&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm4&theme=b&mode=choro&lang=${lang}`,
+      mapMini: `map.html?v=cmm5&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm5&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm5&theme=b&mode=choro&lang=${lang}`,
       mapRef: el => { this.mapEl = el; }, onMapLoad: () => this.postSel(),
       notJoined: !st.joined, joined: st.joined, onJoin: e => { e.preventDefault(); this.setState({ joined: true }); },
       notSent: !st.sent, sent: st.sent, onReg: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),
