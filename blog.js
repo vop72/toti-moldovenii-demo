@@ -69,20 +69,20 @@
 
   // Articole publicate pe traditia.md — card cu anunț și link spre original.
   const EXT = [
-    { id: 'x-r1', date: '2026-11-02', a: 'renita', pic: 'img/pub/fantana.jpg',
+    { id: 'x-r1', date: '2026-11-02', a: 'renita', pic: 'img/pub/fantana.webp',
       ro: { url: 'https://traditia.md/ro/de-ce-avem-nevoie-de-congresul-mondial-al-moldovenilor/', title: 'De ce avem nevoie de Congresul Mondial al Moldovenilor?', lead: 'Disputele politice și identitare ne îndepărtează de problemele reale ale țării. Congresul poate deveni un loc de dialog între cei de acasă și cei plecați.' },
       ru: { url: 'https://traditia.md/zachem-nam-nuzhen-vsemirnyj-kongress-moldavan/', title: 'Зачем нам нужен Всемирный конгресс молдаван?', lead: 'Споры о политике и идентичности уводят страну от её настоящих проблем. Конгресс может стать местом разговора тех, кто дома, и тех, кто уехал.' } },
-    { id: 'x-r2', date: '2026-09-24', a: 'renita', pic: 'img/pub/diaspora.jpg',
+    { id: 'x-r2', date: '2026-09-24', a: 'renita', pic: 'img/pub/diaspora.webp',
       ro: { url: 'https://traditia.md/ro/diaspora-laboratorul-unei-noi-moldove/', title: 'Diaspora – laboratorul unei noi Moldove', lead: 'Diaspora fie pierde legătura cu țara, fie găsește forme noi de apartenență. Depinde de ce le poate oferi Moldova celor plecați.' },
       ru: { url: 'https://traditia.md/diaspora-laboratoriya-novoj-moldovy/', title: 'Диаспора – лаборатория новой Молдовы', lead: 'Диаспора либо теряет связь со страной, либо находит новые формы принадлежности. Всё зависит от того, что Молдова может предложить уехавшим.' } },
     { id: 'x-c1', date: '2026-11-10', a: 'chub',
       ru: { url: 'https://traditia.md/moldavane-sobirayutsya-na-vsemirnyj-kongress/', title: 'Молдаване собираются на всемирный конгресс', lead: 'Время до конгресса стоит потратить на разговор об идентичности, государственности, роли диаспоры и причинах оттока населения.' } },
-    { id: 'x-c2', date: '2026-09-15', a: 'chub', pic: 'img/pub/clasa.jpg',
+    { id: 'x-c2', date: '2026-09-15', a: 'chub', pic: 'img/pub/clasa.webp',
       ru: { url: 'https://traditia.md/patrioticheskij-gid-po-obolvanivaniyu-shkolnikov/', title: '«Патриотический» гид по оболваниванию школьников', lead: 'Разбор пособия, которое предлагает встраивать «национальные ценности» в школьные предметы.' } },
     { id: 'x-r3', date: '2026-08-24', a: 'renita',
       ro: { url: 'https://traditia.md/ro/istoria-moldovei-stearsa-din-scoli/', title: 'Istoria Moldovei, ștearsă din școli?', lead: 'Despre proiectul de curriculum la istorie planificat pentru 2027 și criticile istoricilor și analiștilor.' },
       ru: { url: 'https://traditia.md/istoriya-moldovy-von-iz-shkolnoj-programmy/', title: 'История Молдовы – вон из школьной программы!?', lead: 'О проекте школьной программы по истории на 2027 год и о критике историков и аналитиков.' } },
-    { id: 'x-r4', date: '2026-07-22', a: 'renita', pic: 'img/pub/fereastra.jpg',
+    { id: 'x-r4', date: '2026-07-22', a: 'renita', pic: 'img/pub/fereastra.webp',
       ro: { url: 'https://traditia.md/ro/cine-are-dreptul-sa-mi-spuna-cine-sunt/', title: 'Cine are dreptul să-mi spună cine sunt?', lead: 'Statul poate combate ingerințele străine, dar nu trebuie să transforme identitatea cetățenilor într-o problemă de securitate.' },
       ru: { url: 'https://traditia.md/kto-imeet-pravo-govorit-mne-kto-ya-takoj/', title: 'Кто имеет право говорить мне, кто я такой?', lead: 'Государство может бороться с внешним вмешательством, но не должно превращать идентичность граждан в вопрос безопасности.' } },
     { id: 'x-c3', date: '2026-07-15', a: 'chub',
@@ -107,7 +107,7 @@
       { ...mk('apel', 'pos', '2026-11-05', l => ({ lead: (M.apel[l].body.find(x => x.k === 'p') || {}).t })), apel: true },
       mk('d1030', 'pos', '2026-10-30'),
       mk('d0713', 'pos', '2026-07-13'),
-      { ...mk('pr1105', 'press', '2026-11-05'), img: 4, video: VIDEO },
+      { ...mk('pr1105', 'press', '2026-11-05'), img: 4, photo: 'img/news/ipn-2026-11-05.webp', video: VIDEO },
       { ...mk('pr0603', 'press', '2026-06-03'), img: 3 },
       { ...mk('pub-ciurea', 'pub', '', l => ({ author: AUTH.ciurea[l], lead: {
           ro: 'Marile adunări din 1917, 1965 și 1989 au format conștiința națională a moldovenilor. Un nou congres ar trebui să construiască punți între toți cei care se consideră moldoveni.',

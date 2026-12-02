@@ -23,7 +23,7 @@ GRAB = r"""() => {
   const ps = [...root.querySelectorAll('p')].filter(p => !p.closest('header') && !p.closest('footer'));
   for (const p of ps) { const t = p.innerText.replace(/\s+/g, ' ').trim(); if (t.length > 60) { desc = t; break; } }
   if (desc.length > 160) desc = desc.slice(0, 157).replace(/\s+\S*$/, '') + '…';
-  const img = [...root.querySelectorAll('img')].map(i => i.getAttribute('src')).find(s => s && /^img\//.test(s));
+  const img = [...root.querySelectorAll('img')].map(i => i.getAttribute('src')).find(s => s && /^img\/(pub|news)\//.test(s));
   return { html: main.innerHTML, title: document.title, desc, h1: h1 ? h1.innerText : '', img: img || '' };
 }"""
 
@@ -64,6 +64,10 @@ def page_html(r, info, routes_meta):
         f'<meta property="og:url" content="{e(canon)}">',
         f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
     ]
+    og = info['img'] or 'img/cmm-logo-320.png'
+    jpg = re.sub(r'\.webp$', '.jpg', og)
+    if (ROOT / jpg).exists(): og = jpg
+    info['img'] = og
     if info['img']:
         meta.append(f'<meta property="og:image" content="{e(SITE + info["img"])}">')
     out = TPL.replace('<html>', f'<html lang="{lang}">', 1)
