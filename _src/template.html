@@ -7,21 +7,23 @@
 <script>(function(){var b=document.getElementById('cmm-base');window.CMM_BASE=b.href;b.setAttribute('href',b.href);})();</script>
 <!--cmm-meta-->
 <script src="support.js"></script>
+<script src="consent.js?v=cmm14"></script>
 </head>
 <body>
 <!--cmm-ssr--><x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@300;400;500;600&display=swap">
-<script src="content.js?v=cmm13"></script>
-<script src="numbers.js?v=cmm13"></script>
-<script src="congress.js?v=cmm13"></script>
-<script src="group.js?v=cmm13"></script>
-<script src="donate.js?v=cmm13"></script>
-<script src="materials.js?v=cmm13"></script>
-<script src="blog.js?v=cmm13"></script>
-<script src="routes.js?v=cmm13"></script>
-<script src="image-slot.js?v=cmm13"></script>
+<script src="content.js?v=cmm14"></script>
+<script src="numbers.js?v=cmm14"></script>
+<script src="congress.js?v=cmm14"></script>
+<script src="group.js?v=cmm14"></script>
+<script src="donate.js?v=cmm14"></script>
+<script src="materials.js?v=cmm14"></script>
+<script src="blog.js?v=cmm14"></script>
+<script src="legal.js?v=cmm14"></script>
+<script src="routes.js?v=cmm14"></script>
+<script src="image-slot.js?v=cmm14"></script>
 <style>
 body{margin:0;background:#FBFAF8;color:#1A2440;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#A3182B;text-underline-offset:3px}
@@ -1133,6 +1135,49 @@ button,input,textarea{font-family:inherit}
   </section>
 </sc-if>
 
+<sc-if value="{{ isLegal }}" hint-placeholder-val="{{ false }}">
+  <section data-screen-label="Legal · Intro" style="background:#FBFAF8;">
+    <div style="max-width:880px; margin:0 auto; padding:clamp(56px,8cqi,112px) clamp(20px,4cqi,56px) clamp(28px,4cqi,48px); display:flex; flex-direction:column; gap:18px;">
+      <div style="font-size:13px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#555E72;">{{ t.legal.eyebrow }}</div>
+      <h1 style="margin:0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(42px,5.4cqi,80px); line-height:.98; letter-spacing:-.02em; text-wrap:balance;">{{ lg.title }}</h1>
+      <p style="margin:0; font-size:19px; line-height:1.6; color:#353E52; font-weight:300; text-wrap:pretty;">{{ lg.lead }}</p>
+      <div style="font-size:13px; color:#555E72;">{{ t.legal.upd }} {{ t.legal.date }}</div>
+    </div>
+  </section>
+  <section data-screen-label="Legal · Body" style="background:#FBFAF8;">
+    <div style="max-width:880px; margin:0 auto; padding:18px clamp(20px,4cqi,56px) clamp(64px,8cqi,112px); display:flex; flex-direction:column; gap:14px;">
+      <sc-for list="{{ lg.blocks }}" as="b" hint-placeholder-count="8">
+        <sc-if value="{{ b.isH }}" hint-placeholder-val="{{ false }}"><h2 style="margin:22px 0 0; font-family:'Cormorant Garamond',serif; font-weight:600; font-size:clamp(26px,2.6cqi,34px); line-height:1.1;">{{ b.t }}</h2></sc-if>
+        <sc-if value="{{ b.isP }}" hint-placeholder-val="{{ true }}"><p style="margin:0; font-size:17px; line-height:1.7; color:#353E52; text-wrap:pretty;">{{ b.t }}</p></sc-if>
+        <sc-if value="{{ b.isLi }}" hint-placeholder-val="{{ false }}"><div style="display:flex; gap:14px; font-size:17px; line-height:1.65; color:#353E52;"><span aria-hidden="true" style="flex:0 0 auto; width:7px; height:7px; margin-top:.7em; background:#A3182B; transform:rotate(45deg);"></span><span>{{ b.t }}</span></div></sc-if>
+        <sc-if value="{{ b.isTable }}" hint-placeholder-val="{{ false }}">
+          <div role="table" style="display:flex; flex-direction:column; border-top:2px solid #1A2440; font-size:14px;">
+            <div role="row" style="display:grid; grid-template-columns:{{ ckCols }}; gap:4px 16px; padding:10px 0; border-bottom:1px solid #1A2440; font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#555E72;">
+              <sc-for list="{{ t.legal.cols }}" as="c" hint-placeholder-count="5"><span role="columnheader">{{ c }}</span></sc-for>
+            </div>
+            <sc-for list="{{ t.legal.cookies }}" as="r" hint-placeholder-count="6">
+              <div role="row" style="display:grid; grid-template-columns:{{ ckCols }}; gap:4px 16px; padding:12px 0; border-bottom:1px solid #E4E1DB; color:#353E52; line-height:1.45;">
+                <span role="cell" style="font-family:ui-monospace,Menlo,monospace; font-size:13px; color:#1A2440;">{{ r.n }}</span>
+                <span role="cell">{{ r.p }}</span>
+                <span role="cell">{{ r.s }}</span>
+                <span role="cell">{{ r.d }}</span>
+                <span role="cell" style="color:#A3182B; font-weight:500;">{{ r.c }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <sc-if value="{{ b.isBtn }}" hint-placeholder-val="{{ false }}"><div><button onClick="{{ openCookies }}" style="min-height:48px; padding:0 24px; border:0; border-radius:2px; background:#A3182B; color:#fff; font-size:16px; font-weight:500; cursor:pointer;" style-hover="background:#C8102E;">{{ t.legal.cookieBtn }}</button></div></sc-if>
+      </sc-for>
+      <div style="margin-top:40px; padding-top:24px; border-top:1px solid #E4E1DB; display:flex; flex-direction:column; gap:12px;">
+        <div style="font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:#555E72;">{{ t.legal.other }}</div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px 28px;">
+          <sc-for list="{{ lgOther }}" as="o" hint-placeholder-count="3"><a class="cmm-a" href="{{ o.goH }}" onClick="{{ o.go }}" style="background:none; border:0; padding:4px 0; color:#A3182B; font-size:15px; cursor:pointer;"><span class="cmm-in">{{ o.label }} →</span></a></sc-for>
+        </div>
+      </div>
+    </div>
+  </section>
+</sc-if>
+
 </main>
 
 <footer data-screen-label="Footer" style="background:#FBFAF8; border-top:1px solid #1A2440;">
@@ -1159,8 +1204,8 @@ button,input,textarea{font-family:inherit}
   </div>
   <div style="max-width:1320px; margin:0 auto; padding:20px clamp(20px,4cqi,56px) 28px; border-top:1px solid #E4E1DB; display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; font-size:13px; color:#555E72;">
     <span>{{ t.footer.rights }}</span>
-    <a href="#" style="color:#555E72;">{{ t.footer.privacy }}</a>
-    <a href="#" style="color:#555E72;">{{ t.footer.a11y }}</a>
+    <sc-for list="{{ legalLinks }}" as="o" hint-placeholder-count="4"><a class="cmm-a" href="{{ o.goH }}" onClick="{{ o.go }}" style="background:none; border:0; padding:0; color:#555E72; font-size:13px; cursor:pointer;" style-hover="color:#A3182B;"><span class="cmm-in">{{ o.label }}</span></a></sc-for>
+    <button onClick="{{ openCookies }}" style="background:none; border:0; padding:0; color:#555E72; font-size:13px; cursor:pointer; text-decoration:underline; text-underline-offset:3px;">{{ t.legal.cookieBtn }}</button>
     <div style="margin-left:auto; display:flex; width:48px; height:3px;"><div style="flex:1; background:#A3182B;"></div><div style="flex:1; background:#F0B323;"></div><div style="flex:1; background:#C8102E;"></div></div>
   </div>
 </footer>
@@ -1366,6 +1411,12 @@ class Component extends DCLogic {
       hdrBg: clear ? 'transparent' : '#FBFAF8', hdrBorder: clear ? 'rgba(255,255,255,.18)' : '#E4E1DB', hdrShadow: clear || !st.scrolled ? 'none' : '0 6px 24px rgba(31,35,40,.08)', hdrInk: clear ? '#FFFFFF' : C.ink,
       heroMinH: mob ? '600px' : 'min(calc(100vh - 96px), 820px)', remitSrc: t.stats.items[3].s,
       isHome: page === 'home', isAbout: page === 'about', isGroup: page === 'group', isDonate: page === 'donate', isCongress: page === 'congress', isCommunities: page === 'communities', isNumbers: page === 'numbers', isBlog: page === 'blog', isPost: page === 'post', isApel: page === 'apel',
+      isLegal: ['privacy', 'cookies', 'terms', 'a11y'].includes(page),
+      lg: (t.legal && t.legal.pages[page]) ? { ...t.legal.pages[page], blocks: t.legal.pages[page].blocks.map(b => ({ t: b.t, isH: b.k === 'h', isP: b.k === 'p', isLi: b.k === 'li', isTable: b.k === 'table', isBtn: b.k === 'btn' })) } : { blocks: [] },
+      legalLinks: ['privacy', 'cookies', 'terms', 'a11y'].map(k => ({ label: t.legal ? t.legal.nav[k] : '', go: this.nav(k) })),
+      lgOther: ['privacy', 'cookies', 'terms', 'a11y'].filter(k => k !== page).map(k => ({ label: t.legal ? t.legal.nav[k] : '', go: this.nav(k) })),
+      openCookies: () => { if (window.CMM_CONSENT) window.CMM_CONSENT.open(); },
+      ckCols: (mob || st.narrow) ? '1fr' : 'minmax(0,1.1fr) minmax(0,1fr) minmax(0,2fr) minmax(0,.8fr) minmax(0,.9fr)',
       isMobile: mob || this.state.narrow, isDesktop: !mob && !this.state.narrow, langMargin: (mob || st.narrow) ? 'auto' : '0', ornament: p.ornament !== false,
       outerBg: mob ? '#D9D7D2' : '#FBFAF8', outerPad: mob ? '32px 16px 80px' : '0', frameMax: mob ? '390px' : 'none',
       frameShadow: mob ? '0 24px 60px rgba(31,35,40,.22)' : 'none', frameRadius: mob ? '28px' : '0',
@@ -1389,7 +1440,7 @@ class Component extends DCLogic {
       aboutPillars: t.about.pil.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       pillars: t.pillars.items.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       why: t.congress.why.map((w, i) => ({ ...w, n: '0' + (i + 1) })),
-      mapMini: `map.html?v=cmm13&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm13&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm13&theme=b&mode=choro&lang=${lang}`,
+      mapMini: `map.html?v=cmm14&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm14&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm14&theme=b&mode=choro&lang=${lang}`,
       mapRef: el => { this.mapEl = el; }, onMapLoad: () => this.postSel(),
       notJoined: !st.joined, joined: st.joined, onJoin: e => { e.preventDefault(); this.setState({ joined: true }); },
       notSent: !st.sent, sent: st.sent, onReg: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),

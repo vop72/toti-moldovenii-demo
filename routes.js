@@ -11,13 +11,17 @@
     blog:        { ro: 'materiale',            ru: 'materialy',            en: 'materials' },
     apel:        { ro: 'apel',                 ru: 'obrashchenie',         en: 'appeal' },
     group:       { ro: 'grupul-de-initiativa', ru: 'initsiativnaya-gruppa', en: 'initiative-group' },
-    donate:      { ro: 'sustine',              ru: 'podderzhat',           en: 'support' }
+    donate:      { ro: 'sustine',              ru: 'podderzhat',           en: 'support' },
+    privacy:     { ro: 'politica-de-confidentialitate', ru: 'politika-konfidentsialnosti', en: 'privacy-policy' },
+    cookies:     { ro: 'politica-cookie',      ru: 'politika-cookie',      en: 'cookie-policy' },
+    terms:       { ro: 'termeni-de-utilizare', ru: 'usloviya-ispolzovaniya', en: 'terms-of-use' },
+    a11y:        { ro: 'accesibilitate',       ru: 'dostupnost',           en: 'accessibility' }
   };
   const PAGES = Object.keys(SLUG);
   const TITLE = {
-    ro: { home: 'Congresul Mondial al Moldovenilor', about: 'Despre noi', congress: 'Congresul 2027', communities: 'Comunități', numbers: 'Diaspora în cifre', blog: 'Materiale', apel: 'Apel către moldovenii secolului XXI', group: 'Grupul de inițiativă', donate: 'Susține' },
-    ru: { home: 'Всемирный конгресс молдаван', about: 'О нас', congress: 'Конгресс 2027', communities: 'Общины', numbers: 'Диаспора в цифрах', blog: 'Материалы', apel: 'Обращение к молдаванам XXI века', group: 'Инициативная группа', donate: 'Поддержать' },
-    en: { home: 'World Congress of Moldovans', about: 'About', congress: 'Congress 2027', communities: 'Communities', numbers: 'Diaspora in numbers', blog: 'Materials', apel: 'Appeal to the Moldovans of the 21st Century', group: 'Initiative group', donate: 'Support' }
+    ro: { home: 'Congresul Mondial al Moldovenilor', about: 'Despre noi', congress: 'Congresul 2027', communities: 'Comunități', numbers: 'Diaspora în cifre', blog: 'Materiale', apel: 'Apel către moldovenii secolului XXI', group: 'Grupul de inițiativă', donate: 'Susține', privacy: 'Politica de confidențialitate', cookies: 'Politica cookie', terms: 'Termeni de utilizare', a11y: 'Declarație de accesibilitate' },
+    ru: { home: 'Всемирный конгресс молдаван', about: 'О нас', congress: 'Конгресс 2027', communities: 'Общины', numbers: 'Диаспора в цифрах', blog: 'Материалы', apel: 'Обращение к молдаванам XXI века', group: 'Инициативная группа', donate: 'Поддержать', privacy: 'Политика конфиденциальности', cookies: 'Политика cookie', terms: 'Условия использования', a11y: 'Заявление о доступности' },
+    en: { home: 'World Congress of Moldovans', about: 'About', congress: 'Congress 2027', communities: 'Communities', numbers: 'Diaspora in numbers', blog: 'Materials', apel: 'Appeal to the Moldovans of the 21st Century', group: 'Initiative group', donate: 'Support', privacy: 'Privacy policy', cookies: 'Cookie policy', terms: 'Terms of use', a11y: 'Accessibility statement' }
   };
 
   const TR = { а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'i',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'iu',я:'ia' };

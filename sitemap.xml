@@ -45,6 +45,26 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/podderzhat/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/support/"/>
   </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/politica-de-confidentialitate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/politica-de-confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/politika-konfidentsialnosti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/privacy-policy/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/politica-cookie/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/politica-cookie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/politika-cookie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/cookie-policy/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/termeni-de-utilizare/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/termeni-de-utilizare/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/usloviya-ispolzovaniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/terms-of-use/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/accesibilitate/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/accesibilitate/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/dostupnost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/accessibility/"/>
+  </url>
   <url><loc>https://vop72.github.io/toti-moldovenii-demo/materiale/desfasurarea-primului-congres-al-moldovenilor-cu-genericul-secolul/</loc>
     <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/materiale/desfasurarea-primului-congres-al-moldovenilor-cu-genericul-secolul/"/>
   </url>
@@ -128,6 +148,26 @@
     <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/sustine/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/podderzhat/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/support/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/ru/politika-konfidentsialnosti/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/politica-de-confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/politika-konfidentsialnosti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/privacy-policy/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/ru/politika-cookie/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/politica-cookie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/politika-cookie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/cookie-policy/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/ru/usloviya-ispolzovaniya/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/termeni-de-utilizare/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/usloviya-ispolzovaniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/terms-of-use/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/ru/dostupnost/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/accesibilitate/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/dostupnost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/accessibility/"/>
   </url>
   <url><loc>https://vop72.github.io/toti-moldovenii-demo/ru/materialy/moldavane-sobiraiutsia-na-vsemirnyi-kongress/</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/materialy/moldavane-sobiraiutsia-na-vsemirnyi-kongress/"/>
@@ -218,6 +258,26 @@
     <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/sustine/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/podderzhat/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/support/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/en/privacy-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/politica-de-confidentialitate/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/politika-konfidentsialnosti/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/privacy-policy/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/en/cookie-policy/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/politica-cookie/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/politika-cookie/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/cookie-policy/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/en/terms-of-use/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/termeni-de-utilizare/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/usloviya-ispolzovaniya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/terms-of-use/"/>
+  </url>
+  <url><loc>https://vop72.github.io/toti-moldovenii-demo/en/accessibility/</loc>
+    <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/accesibilitate/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://vop72.github.io/toti-moldovenii-demo/ru/dostupnost/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://vop72.github.io/toti-moldovenii-demo/en/accessibility/"/>
   </url>
   <url><loc>https://vop72.github.io/toti-moldovenii-demo/en/materials/the-world-congress-of-moldovans-presents-its-goals-and-its-project-to/</loc>
     <xhtml:link rel="alternate" hreflang="ro-MD" href="https://vop72.github.io/toti-moldovenii-demo/materiale/congresul-mondial-al-moldovenilor-isi-prezinta-public-obiectivele-si/"/>
