@@ -69,10 +69,10 @@
 
   // Articole publicate pe traditia.md — card cu anunț și link spre original.
   const EXT = [
-    { id: 'x-r1', date: '2026-11-02', a: 'renita',
+    { id: 'x-r1', date: '2026-11-02', a: 'renita', pic: 'img/pub/fantana.jpg',
       ro: { url: 'https://traditia.md/ro/de-ce-avem-nevoie-de-congresul-mondial-al-moldovenilor/', title: 'De ce avem nevoie de Congresul Mondial al Moldovenilor?', lead: 'Disputele politice și identitare ne îndepărtează de problemele reale ale țării. Congresul poate deveni un loc de dialog între cei de acasă și cei plecați.' },
       ru: { url: 'https://traditia.md/zachem-nam-nuzhen-vsemirnyj-kongress-moldavan/', title: 'Зачем нам нужен Всемирный конгресс молдаван?', lead: 'Споры о политике и идентичности уводят страну от её настоящих проблем. Конгресс может стать местом разговора тех, кто дома, и тех, кто уехал.' } },
-    { id: 'x-r2', date: '2026-09-24', a: 'renita',
+    { id: 'x-r2', date: '2026-09-24', a: 'renita', pic: 'img/pub/diaspora.jpg',
       ro: { url: 'https://traditia.md/ro/diaspora-laboratorul-unei-noi-moldove/', title: 'Diaspora – laboratorul unei noi Moldove', lead: 'Diaspora fie pierde legătura cu țara, fie găsește forme noi de apartenență. Depinde de ce le poate oferi Moldova celor plecați.' },
       ru: { url: 'https://traditia.md/diaspora-laboratoriya-novoj-moldovy/', title: 'Диаспора – лаборатория новой Молдовы', lead: 'Диаспора либо теряет связь со страной, либо находит новые формы принадлежности. Всё зависит от того, что Молдова может предложить уехавшим.' } },
     { id: 'x-c1', date: '2026-11-10', a: 'chub',
@@ -115,7 +115,7 @@
           en: 'The great assemblies of 1917, 1965 and 1989 shaped the national consciousness of Moldovans. A new congress should build bridges between all who consider themselves Moldovan.' }[l] })), a: 'ciurea' },
       ...EXT.map(e => {
         const A = (window.CMM_ART || {})[e.id] || {};
-        const o = { id: e.id, type: 'pub', date: e.date, a: e.a };
+        const o = { id: e.id, type: 'pub', date: e.date, a: e.a, pic: e.pic };
         ['ro', 'ru', 'en'].forEach(l => {
           const k = (l !== 'en' && A[l]) ? l : (A.ro ? 'ro' : 'ru');
           const src = A[k] || { body: [] };
