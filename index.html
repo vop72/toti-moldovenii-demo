@@ -41,7 +41,7 @@ button,input,textarea{font-family:inherit}
       <span style="font-family:'Cormorant Garamond',serif; font-weight:700; font-size:clamp(17px,1.6cqi,21px); line-height:1.02; color:#0E2A5A; letter-spacing:.005em; white-space:normal; max-width:8.4em; text-align:left;">{{ t.brand }}</span>
     </button>
     <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-      <nav aria-label="Main" style="flex:1; align-self:stretch; margin:-10px 0; display:flex; justify-content:center; gap:clamp(14px,2.4cqi,36px); white-space:nowrap;">
+      <nav aria-label="Main" style="flex:1; align-self:stretch; margin:-10px 0; display:flex; justify-content:center; gap:clamp(8px,1.3cqi,20px); white-space:nowrap;">
         <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="4">
           <button onClick="{{ n.go }}" aria-current="{{ n.current }}" style="height:100%; display:flex; align-items:center; background:none; border:0; padding:0; cursor:pointer; font-size:15px; font-weight:{{ n.weight }}; color:inherit; box-shadow:inset 0 -2px 0 {{ n.line }};">{{ n.label }}</button>
         </sc-for>
