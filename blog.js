@@ -1,122 +1,152 @@
 (function () {
+  // Materiale: Poziție (apel + declarații), Comunicate de presă, Publicații.
+  // Textele oficiale vin din materials.js (generat din documentele CMM).
   const UI = {
     ro: {
-      nav: 'Blog', eyebrow: 'Blog CMM', title: 'Noutăți, comunicate și istorie',
-      lead: 'Ce se întâmplă cu inițiativa, anunțurile oficiale ale grupului de inițiativă și povești despre istoria și tradițiile Moldovei.',
-      demo: 'Texte demonstrative pentru macheta site-ului.',
-      tabs: { all: 'Toate', news: 'Știri', press: 'Comunicate de presă', hist: 'Istorie' },
-      type: { news: 'Știre', press: 'Comunicat de presă', hist: 'Istorie' },
-      allOf: { news: 'Toate știrile', press: 'Toate comunicatele', hist: 'Toate articolele' },
-      secD: { news: 'Pe scurt, despre ce se întâmplă acum.', press: 'Anunțurile oficiale ale grupului de inițiativă.', hist: 'Povești despre locurile, oamenii și tradițiile Moldovei.' },
-      read: 'Citește', min: 'min de citit', back: 'Blog', share: 'Distribuie', copy: 'Copiază linkul', copied: 'Copiat',
+      nav: 'Materiale', eyebrow: 'Materiale CMM', title: 'Poziție, comunicate și publicații',
+      lead: 'Documentele oficiale ale Congresului, comunicatele de presă și articolele membrilor Comitetului organizatoric.',
+      demo: '',
+      tabs: { all: 'Toate', pos: 'Poziție', press: 'Comunicate de presă', pub: 'Publicații' },
+      type: { pos: 'Poziție', press: 'Comunicat de presă', pub: 'Publicație', apel: 'Apel' },
+      allOf: { pos: 'Toate documentele', press: 'Toate comunicatele', pub: 'Toate publicațiile' },
+      secD: { pos: 'Apelul și declarațiile oficiale ale Comitetului organizatoric.', press: 'Anunțurile oficiale despre pregătirea Congresului.', pub: 'Articole și opinii ale membrilor Comitetului organizatoric.' },
+      read: 'Citește', min: 'min de citit', back: 'Materiale', share: 'Distribuie', copy: 'Copiază linkul', copied: 'Copiat',
       aboutT: 'Despre Congresul Mondial al Moldovenilor',
-      about: 'Congresul Mondial al Moldovenilor (CMM) este o inițiativă privată a unui grup de cetățeni ai Moldovei, de acasă și din diasporă. Nu este organizat de stat, de partide sau de instituții publice. Scopul lui este să adune moldovenii de pretutindeni, să le audă problemele și să adopte un apel comun către autorități.',
+      about: 'Asociația Obștească „Congresul Mondial al Moldovenilor” (CMM) este o inițiativă civică a cetățenilor Republicii Moldova, de acasă și din diasporă, înregistrată la 20 octombrie 2026. Nu este un partid politic și nu este organizată de stat.',
       contactT: 'Contact pentru presă', contactN: 'Serviciul de presă CMM', pdf: 'Descarcă PDF', end: 'Sfârșitul comunicatului',
       ai: 'Ilustrație generată cu inteligență artificială', photo: 'Foto', srcT: 'Surse', by: 'Autor',
-      more: { news: 'Alte știri', press: 'Alte comunicate', hist: 'Mai multe din istorie' }
+      video: 'Înregistrarea conferinței de presă', videoS: 'privesc.eu · Agenția IPN',
+      ext: 'Citește pe traditia.md', extS: 'Articolul se deschide pe site-ul sursă',
+      orig: { ro: 'în limba moldovenească', ru: 'на русском языке' }, origL: { ro: 'MD', ru: 'RU' },
+      origNote: 'Textul este disponibil în limba originalului.',
+      more: { pos: 'Alte documente', press: 'Alte comunicate', pub: 'Alte publicații' }
     },
     ru: {
-      nav: 'Блог', eyebrow: 'Блог CMM', title: 'Новости, пресс-релизы и история',
-      lead: 'Что происходит с инициативой, официальные заявления инициативной группы и рассказы об истории и традициях Молдовы.',
-      demo: 'Демонстрационные тексты для макета сайта.',
-      tabs: { all: 'Все', news: 'Новости', press: 'Пресс-релизы', hist: 'История' },
-      type: { news: 'Новость', press: 'Пресс-релиз', hist: 'История' },
-      allOf: { news: 'Все новости', press: 'Все пресс-релизы', hist: 'Все статьи' },
-      secD: { news: 'Коротко о том, что происходит сейчас.', press: 'Официальные заявления инициативной группы.', hist: 'Рассказы о местах, людях и традициях Молдовы.' },
-      read: 'Читать', min: 'мин чтения', back: 'Блог', share: 'Поделиться', copy: 'Скопировать ссылку', copied: 'Скопировано',
+      nav: 'Материалы', eyebrow: 'Материалы CMM', title: 'Позиция, пресс-релизы и публикации',
+      lead: 'Официальные документы Конгресса, пресс-релизы и статьи членов Организационного комитета.',
+      demo: '',
+      tabs: { all: 'Все', pos: 'Позиция', press: 'Пресс-релизы', pub: 'Публикации' },
+      type: { pos: 'Позиция', press: 'Пресс-релиз', pub: 'Публикация', apel: 'Обращение' },
+      allOf: { pos: 'Все документы', press: 'Все пресс-релизы', pub: 'Все публикации' },
+      secD: { pos: 'Обращение и официальные заявления Организационного комитета.', press: 'Официальные сообщения о подготовке Конгресса.', pub: 'Статьи и мнения членов Организационного комитета.' },
+      read: 'Читать', min: 'мин чтения', back: 'Материалы', share: 'Поделиться', copy: 'Скопировать ссылку', copied: 'Скопировано',
       aboutT: 'О Всемирном конгрессе молдаван',
-      about: 'Всемирный конгресс молдаван (CMM) — частная инициатива группы граждан Молдовы, живущих дома и в диаспоре. Его не организуют государство, партии или госучреждения. Цель — собрать молдаван со всего мира, услышать их проблемы и принять общее обращение к власти.',
+      about: 'Общественная ассоциация «Всемирный конгресс молдаван» (CMM) — гражданская инициатива граждан Республики Молдова, живущих дома и в диаспоре, зарегистрированная 20 октября 2026 года. Это не политическая партия, и её не организует государство.',
       contactT: 'Контакт для прессы', contactN: 'Пресс-служба CMM', pdf: 'Скачать PDF', end: 'Конец пресс-релиза',
       ai: 'Иллюстрация создана искусственным интеллектом', photo: 'Фото', srcT: 'Источники', by: 'Автор',
-      more: { news: 'Другие новости', press: 'Другие пресс-релизы', hist: 'Ещё об истории' }
+      video: 'Запись пресс-конференции', videoS: 'privesc.eu · агентство IPN',
+      ext: 'Читать на traditia.md', extS: 'Статья откроется на сайте-источнике',
+      orig: { ro: 'на молдавском языке', ru: 'на русском языке' }, origL: { ro: 'MD', ru: 'RU' },
+      origNote: 'Текст доступен на языке оригинала.',
+      more: { pos: 'Другие документы', press: 'Другие пресс-релизы', pub: 'Другие публикации' }
     },
     en: {
-      nav: 'Blog', eyebrow: 'CMM Blog', title: 'News, press releases and history',
-      lead: 'What is happening with the initiative, official announcements from the initiative group, and stories about Moldova’s history and traditions.',
-      demo: 'Sample texts for the website mock-up.',
-      tabs: { all: 'All', news: 'News', press: 'Press releases', hist: 'History' },
-      type: { news: 'News', press: 'Press release', hist: 'History' },
-      allOf: { news: 'All news', press: 'All press releases', hist: 'All articles' },
-      secD: { news: 'In short, what is happening right now.', press: 'Official announcements from the initiative group.', hist: 'Stories about the places, people and traditions of Moldova.' },
-      read: 'Read', min: 'min read', back: 'Blog', share: 'Share', copy: 'Copy link', copied: 'Copied',
+      nav: 'Materials', eyebrow: 'CMM materials', title: 'Position, press releases and publications',
+      lead: 'Official documents of the Congress, press releases and articles by members of the Organising Committee.',
+      demo: '',
+      tabs: { all: 'All', pos: 'Position', press: 'Press releases', pub: 'Publications' },
+      type: { pos: 'Position', press: 'Press release', pub: 'Publication', apel: 'Appeal' },
+      allOf: { pos: 'All documents', press: 'All press releases', pub: 'All publications' },
+      secD: { pos: 'The Appeal and official statements of the Organising Committee.', press: 'Official announcements about preparing the Congress.', pub: 'Articles and opinions by members of the Organising Committee.' },
+      read: 'Read', min: 'min read', back: 'Materials', share: 'Share', copy: 'Copy link', copied: 'Copied',
       aboutT: 'About the World Congress of Moldovans',
-      about: 'The World Congress of Moldovans (CMM) is a private initiative of a group of Moldovan citizens at home and in the diaspora. It is not organised by the state, parties or public institutions. Its aim is to bring Moldovans from everywhere together, hear their problems and adopt a joint appeal to the authorities.',
+      about: 'The public association “World Congress of Moldovans” (CMM) is a civic initiative of citizens of the Republic of Moldova at home and in the diaspora, registered on 20 October 2026. It is not a political party and it is not organised by the state.',
       contactT: 'Press contact', contactN: 'CMM press office', pdf: 'Download PDF', end: 'End of press release',
       ai: 'Illustration generated with artificial intelligence', photo: 'Photo', srcT: 'Sources', by: 'Author',
-      more: { news: 'More news', press: 'More press releases', hist: 'More from history' }
+      video: 'Recording of the press conference', videoS: 'privesc.eu · IPN agency',
+      ext: 'Read on traditia.md', extS: 'The article opens on the source website',
+      orig: { ro: 'in Moldovan', ru: 'in Russian' }, origL: { ro: 'MD', ru: 'RU' },
+      origNote: 'The text is available in its original language.',
+      more: { pos: 'More documents', press: 'More press releases', pub: 'More publications' }
     }
   };
 
-  const P = [
-    // ——— NEWS (no photo)
-    { id: 'n1', type: 'news', date: '2026-11-27', read: 2,
-      ro: { title: 'Pre-înregistrarea la Congres este deschisă', lead: 'Oricine se simte parte din Moldova se poate înscrie acum pe site. Durează două minute.', body: ['Formularul cere doar numele, contactul, țara și orașul în care locuiești. La final poți scrie ce problemă vrei să ridici la Congres — din aceste răspunsuri se va forma agenda.', 'Cei care se pre-înregistrează primesc primii vestea despre data și locul Congresului. Datele personale sunt prelucrate doar pentru organizarea Congresului.'] },
-      ru: { title: 'Открыта предрегистрация на Конгресс', lead: 'Любой, кто считает себя частью Молдовы, может записаться на сайте. Это займёт две минуты.', body: ['В форме нужно указать только имя, контакт, страну и город проживания. В конце можно написать, какую проблему ты хочешь поднять на Конгрессе, — из этих ответов сложится повестка.', 'Прошедшие предрегистрацию первыми узнают дату и место Конгресса. Персональные данные используются только для организации Конгресса.'] },
-      en: { title: 'Pre-registration for the Congress is open', lead: 'Anyone who feels part of Moldova can now sign up on the website. It takes two minutes.', body: ['The form only asks for your name, contact, country and city of residence. At the end you can write which issue you want to raise at the Congress — the agenda will be built from these answers.', 'People who pre-register will be the first to learn the date and venue of the Congress. Personal data is processed only to organise the Congress.'] } },
-    { id: 'n2', type: 'news', date: '2026-11-20', read: 2,
-      ro: { title: 'Prima întâlnire online a coordonatorilor de comunități', lead: 'Coordonatorii din mai multe țări s-au văzut online pentru prima dată și au stabilit cum vor organiza întâlnirile locale.', body: ['Fiecare coordonator a povestit cum trăiește comunitatea din orașul lui și ce întrebări apar cel mai des. Cele mai multe au fost despre acte, muncă și școală pentru copii.', 'Următoarea întâlnire online va avea loc lunar. Dacă vrei să devii coordonator în orașul tău, bifează opțiunea în formularul de pre-înregistrare.'] },
-      ru: { title: 'Первая онлайн-встреча координаторов общин', lead: 'Координаторы из нескольких стран впервые встретились онлайн и договорились, как проводить встречи на местах.', body: ['Каждый координатор рассказал, как живёт община его города и какие вопросы возникают чаще всего. Больше всего — о документах, работе и школе для детей.', 'Дальше онлайн-встречи будут проходить раз в месяц. Если хочешь стать координатором в своём городе, отметь это в форме предрегистрации.'] },
-      en: { title: 'First online meeting of community coordinators', lead: 'Coordinators from several countries met online for the first time and agreed how to run local meetups.', body: ['Each coordinator described the community in their city and the questions that come up most often. Most were about documents, work and schooling for children.', 'Online meetings will now take place monthly. If you want to become a coordinator in your city, tick the option in the pre-registration form.'] } },
-    { id: 'n3', type: 'news', date: '2026-11-13', read: 1,
-      ro: { title: 'CMM.md funcționează în trei limbi', lead: 'Tot conținutul site-ului este disponibil în limba moldovenească, rusă și engleză.', body: ['Am vrut ca fiecare moldovean, oriunde ar trăi, să poată citi despre Congres în limba în care îi este comod. Limba se schimbă din colțul de sus al paginii.', 'Dacă observi o greșeală de traducere, scrie-ne la salut@cmm.md.'] },
-      ru: { title: 'CMM.md работает на трёх языках', lead: 'Всё содержимое сайта доступно на молдавском, русском и английском.', body: ['Мы хотели, чтобы каждый молдаванин, где бы он ни жил, мог читать о Конгрессе на удобном ему языке. Язык переключается в верхнем углу страницы.', 'Если заметишь ошибку в переводе, напиши нам на salut@cmm.md.'] },
-      en: { title: 'CMM.md now works in three languages', lead: 'All content on the website is available in Moldovan, Russian and English.', body: ['We wanted every Moldovan, wherever they live, to be able to read about the Congress in the language they are comfortable with. You can switch the language in the top corner of the page.', 'If you spot a translation mistake, write to us at salut@cmm.md.'] } },
-    { id: 'n4', type: 'news', date: '2026-11-05', read: 1,
-      ro: { title: 'Căutăm voluntari pentru traduceri și design', lead: 'Inițiativa are nevoie de oameni care să ajute cu textele, imaginile și organizarea întâlnirilor.', body: ['Căutăm traducători, designeri, fotografi și oameni care știu să organizeze evenimente. Poți ajuta câteva ore pe lună, de oriunde.', 'Scrie-ne la salut@cmm.md și spune-ne ce știi să faci.'] },
-      ru: { title: 'Ищем волонтёров для переводов и дизайна', lead: 'Инициативе нужны люди, которые помогут с текстами, изображениями и организацией встреч.', body: ['Ищем переводчиков, дизайнеров, фотографов и тех, кто умеет организовывать мероприятия. Помогать можно несколько часов в месяц, откуда угодно.', 'Напиши нам на salut@cmm.md и расскажи, что ты умеешь.'] },
-      en: { title: 'We are looking for volunteers for translation and design', lead: 'The initiative needs people to help with texts, images and organising meetups.', body: ['We are looking for translators, designers, photographers and people who know how to organise events. You can help a few hours a month, from anywhere.', 'Write to us at salut@cmm.md and tell us what you can do.'] } },
+  const AUTH = {
+    renita: { ro: 'Valeriu Reniță', ru: 'Валериу Реницэ', en: 'Valeriu Reniță' },
+    chub: { ro: 'Dmitri Ciubașenco', ru: 'Дмитрий Чубашенко', en: 'Dmitri Ciubașenco' },
+    ciurea: { ro: 'Cornel Ciurea', ru: 'Корнел Чуря', en: 'Cornel Ciurea' }
+  };
 
-    // ——— PRESS RELEASES (photo)
-    { id: 'p1', type: 'press', date: '2026-11-24', read: 3, img: 0,
-      ro: { place: 'Chișinău', title: 'Grupul de inițiativă anunță Congresul Mondial al Moldovenilor 2027', lead: 'Congresul va aduna la aceeași masă moldovenii din țară și din diasporă și se va încheia cu un apel comun către autorități.', caption: 'Ședința grupului de inițiativă, Chișinău', body: ['Grupul de inițiativă al Congresului Mondial al Moldovenilor a anunțat astăzi începutul pregătirilor pentru Congresul din 2027. Pregătirile vor dura un an și includ pre-înregistrarea participanților, întâlniri ale comunităților și formarea agendei.', '„Vrem ca problemele să fie numite de oameni, nu de noi. Agenda Congresului se va forma din ceea ce ne scriu moldovenii de acasă și de peste hotare”, a declarat unul dintre membrii grupului de inițiativă.', 'Data și locul Congresului vor fi anunțate după ce se vor aduna primele rezultate ale pre-înregistrării. Pre-înregistrarea este deschisă pe CMM.md.'] },
-      ru: { place: 'Кишинёв', title: 'Инициативная группа объявляет Всемирный конгресс молдаван 2027', lead: 'Конгресс соберёт за одним столом молдаван из страны и диаспоры и завершится общим обращением к власти.', caption: 'Заседание инициативной группы, Кишинёв', body: ['Инициативная группа Всемирного конгресса молдаван объявила сегодня о начале подготовки к Конгрессу 2027 года. Подготовка продлится год и включает предрегистрацию участников, встречи общин и формирование повестки.', '«Мы хотим, чтобы проблемы называли люди, а не мы. Повестка Конгресса сложится из того, что нам пишут молдаване дома и за рубежом», — заявил один из членов инициативной группы.', 'Дата и место Конгресса будут объявлены после первых итогов предрегистрации. Предрегистрация открыта на CMM.md.'] },
-      en: { place: 'Chișinău', title: 'Initiative group announces the World Congress of Moldovans 2027', lead: 'The Congress will bring Moldovans from home and the diaspora to one table and end with a joint appeal to the authorities.', caption: 'Meeting of the initiative group, Chișinău', body: ['The initiative group of the World Congress of Moldovans today announced the start of preparations for the 2027 Congress. Preparations will take a year and include participant pre-registration, community meetups and building the agenda.', '“We want the problems to be named by people, not by us. The Congress agenda will be built from what Moldovans at home and abroad write to us,” said one of the members of the initiative group.', 'The date and venue of the Congress will be announced once the first pre-registration results are in. Pre-registration is open at CMM.md.'] } },
-    { id: 'p2', type: 'press', date: '2026-11-10', read: 2, img: 1,
-      ro: { place: 'Chișinău', title: 'Coordonatori din cinci țări se alătură inițiativei', lead: 'Primii coordonatori de comunități vor organiza întâlniri locale în orașele în care trăiesc.', caption: 'Întâlnire de lucru cu coordonatorii, online', body: ['Grupul de inițiativă anunță primii coordonatori de comunități. Ei vor aduna moldovenii din orașele lor, vor organiza întâlniri și vor transmite întrebările oamenilor către agenda Congresului.', 'Coordonatorii sunt voluntari și nu primesc plată. Lista lor va fi publicată pe pagina Comunități, pe măsură ce se completează.'] },
-      ru: { place: 'Кишинёв', title: 'Координаторы из пяти стран присоединяются к инициативе', lead: 'Первые координаторы общин будут проводить встречи в городах, где они живут.', caption: 'Рабочая встреча с координаторами, онлайн', body: ['Инициативная группа представляет первых координаторов общин. Они будут собирать молдаван своих городов, проводить встречи и передавать вопросы людей в повестку Конгресса.', 'Координаторы — волонтёры и не получают оплаты. Их список будет публиковаться на странице «Общины» по мере пополнения.'] },
-      en: { place: 'Chișinău', title: 'Coordinators from five countries join the initiative', lead: 'The first community coordinators will organise local meetups in the cities where they live.', caption: 'Working meeting with coordinators, online', body: ['The initiative group announces its first community coordinators. They will bring together Moldovans in their cities, organise meetups and pass people’s questions on to the Congress agenda.', 'Coordinators are volunteers and are not paid. Their list will be published on the Communities page as it grows.'] } },
-    { id: 'p3', type: 'press', date: '2026-10-29', read: 2, img: 2,
-      ro: { place: 'Chișinău', title: 'Grupul de inițiativă adoptă principiile de transparență financiară', lead: 'Inițiativa nu acceptă bani de la partide și instituții de stat și va publica regulat toate încasările și cheltuielile.', caption: 'Ședința grupului de inițiativă, Chișinău', body: ['Grupul de inițiativă a adoptat un set de principii pentru donații. Inițiativa se sprijină doar pe contribuții voluntare și nu oferă nimic în schimbul lor.', 'Rapoartele despre bani vor fi publicate pe pagina Susține, după înregistrarea organizației și deschiderea contului bancar.'] },
-      ru: { place: 'Кишинёв', title: 'Инициативная группа принимает принципы финансовой прозрачности', lead: 'Инициатива не принимает денег от партий и госучреждений и будет регулярно публиковать все поступления и расходы.', caption: 'Заседание инициативной группы, Кишинёв', body: ['Инициативная группа приняла набор принципов для пожертвований. Инициатива держится только на добровольных взносах и ничего не даёт взамен.', 'Финансовые отчёты будут публиковаться на странице «Поддержать» после регистрации организации и открытия банковского счёта.'] },
-      en: { place: 'Chișinău', title: 'Initiative group adopts financial transparency principles', lead: 'The initiative accepts no money from parties or state institutions and will regularly publish all income and spending.', caption: 'Meeting of the initiative group, Chișinău', body: ['The initiative group has adopted a set of principles for donations. The initiative relies only on voluntary contributions and gives nothing in return.', 'Financial reports will be published on the Support page once the organisation is registered and its bank account is opened.'] } },
-
-    // ——— HISTORY (AI illustrations)
-    { id: 'h1', type: 'hist', date: '2026-11-22', read: 6, img: 'photo',
-      ro: { title: 'Orheiul Vechi: mănăstirea din stâncă', lead: 'În cotul râului Răut, călugării au săpat chilii direct în piatră. Locul a rămas unul dintre simbolurile Moldovei.', caption: 'Valea Răutului', author: 'Redacția CMM',
-        body: ['Râul Răut face aici o buclă largă printre stânci de calcar. Pe malurile lui au trăit oameni din cele mai vechi timpuri, iar urmele lor se suprapun ca straturile unei cărți.', 'Cea mai cunoscută parte a complexului este mănăstirea rupestră: chilii și o biserică săpate de călugări direct în stâncă, deasupra apei. La ea se ajunge și astăzi pe o potecă îngustă.', 'În apropiere se află ruinele unui oraș medieval din secolul al XIV-lea, iar în satul Butuceni s-au păstrat casele vechi, cu porți de lemn și pridvoare.', 'Pentru moldovenii din diasporă, Orheiul Vechi este adesea primul loc în care își duc copiii când vin acasă — să vadă de unde sunt.'],
-        quote: 'Pentru mulți moldoveni din diasporă, Orheiul Vechi este primul loc în care își duc copiii când vin acasă.', sources: ['Rezervația Cultural-Naturală „Orheiul Vechi”', 'UNESCO — Lista indicativă a Patrimoniului Mondial, Republica Moldova'] },
-      ru: { title: 'Старый Орхей: монастырь в скале', lead: 'В излучине реки Реут монахи вырубили кельи прямо в камне. Это место стало одним из символов Молдовы.', caption: 'Долина Реута', author: 'Редакция CMM',
-        body: ['Река Реут делает здесь широкую петлю среди известняковых скал. На её берегах люди жили с древнейших времён, и их следы лежат слоями, как страницы книги.', 'Самая известная часть комплекса — пещерный монастырь: кельи и церковь, вырубленные монахами прямо в скале над водой. К нему и сегодня ведёт узкая тропа.', 'Рядом находятся руины средневекового города XIV века, а в селе Бутучены сохранились старые дома с деревянными воротами и верандами.', 'Для молдаван из диаспоры Старый Орхей часто становится первым местом, куда они везут детей, когда приезжают домой, — показать, откуда они.'],
-        quote: 'Для многих молдаван из диаспоры Старый Орхей — первое место, куда они везут детей, когда приезжают домой.', sources: ['Культурно-природный заповедник «Старый Орхей»', 'ЮНЕСКО — Предварительный список Всемирного наследия, Республика Молдова'] },
-      en: { title: 'Orheiul Vechi: the monastery in the rock', lead: 'In a bend of the Răut river, monks carved cells straight into the stone. The place has become one of Moldova’s symbols.', caption: 'The Răut valley', author: 'CMM editorial team',
-        body: ['Here the Răut river makes a wide loop between limestone cliffs. People have lived on its banks since ancient times, and their traces lie in layers like the pages of a book.', 'The best-known part of the complex is the cave monastery: cells and a church carved by monks directly into the rock above the water. A narrow path still leads to it today.', 'Nearby are the ruins of a 14th-century medieval town, and the village of Butuceni has kept its old houses with wooden gates and porches.', 'For Moldovans in the diaspora, Orheiul Vechi is often the first place they take their children when they come home — to show them where they are from.'],
-        quote: 'For many Moldovans abroad, Orheiul Vechi is the first place they take their children when they come home.', sources: ['Orheiul Vechi Cultural and Natural Reserve', 'UNESCO — World Heritage Tentative List, Republic of Moldova'] } },
-    { id: 'h2', type: 'hist', date: '2026-11-08', read: 5, img: 3,
-      ro: { title: 'Cetatea Soroca, străjerul de pe Nistru', lead: 'O cetate rotundă cu cinci turnuri a păzit secole la rând vadul Nistrului.', caption: 'Cetatea Soroca — ilustrație', author: 'Redacția CMM',
-        body: ['Cetatea Soroca stă pe malul drept al Nistrului, acolo unde râul putea fi trecut mai ușor. Făcea parte din șirul de cetăți care apărau Moldova dinspre răsărit.', 'Prima fortificație de aici a fost din lemn și pământ, ridicată pe vremea lui Ștefan cel Mare. Cetatea de piatră pe care o vedem astăzi a fost construită la mijlocul secolului al XVI-lea, în timpul domniei lui Petru Rareș.', 'Planul ei este un cerc aproape perfect, cu cinci turnuri așezate la distanțe egale. Este una dintre cele mai bine păstrate cetăți medievale din regiune.'],
-        quote: 'Un cerc aproape perfect, cu cinci turnuri la distanțe egale.', sources: ['Muzeul Național de Istorie a Moldovei', 'Registrul monumentelor Republicii Moldova ocrotite de stat'] },
-      ru: { title: 'Сорокская крепость, страж на Днестре', lead: 'Круглая крепость с пятью башнями веками охраняла брод через Днестр.', caption: 'Сорокская крепость — иллюстрация', author: 'Редакция CMM',
-        body: ['Сорокская крепость стоит на правом берегу Днестра, там, где реку было легче перейти. Она входила в цепь крепостей, защищавших Молдову с востока.', 'Первое укрепление здесь было деревянно-земляным и появилось при Штефане чел Маре. Каменная крепость, которую мы видим сегодня, построена в середине XVI века, в правление Петру Рареша.', 'В плане это почти идеальный круг с пятью башнями на равном расстоянии друг от друга. Это одна из лучше всего сохранившихся средневековых крепостей региона.'],
-        quote: 'Почти идеальный круг с пятью башнями на равном расстоянии.', sources: ['Национальный музей истории Молдовы', 'Реестр охраняемых государством памятников Республики Молдова'] },
-      en: { title: 'Soroca Fortress, the sentinel on the Dniester', lead: 'A round fortress with five towers guarded the Dniester crossing for centuries.', caption: 'Soroca Fortress — illustration', author: 'CMM editorial team',
-        body: ['Soroca Fortress stands on the right bank of the Dniester, where the river was easier to cross. It was part of the chain of fortresses that defended Moldova from the east.', 'The first fortification here was made of wood and earth and dates from the time of Stephen the Great. The stone fortress we see today was built in the mid-16th century, under Petru Rareș.', 'Its plan is an almost perfect circle with five towers spaced evenly around it. It is one of the best-preserved medieval fortresses in the region.'],
-        quote: 'An almost perfect circle, with five towers spaced evenly around it.', sources: ['National Museum of History of Moldova', 'Register of state-protected monuments of the Republic of Moldova'] } },
-    { id: 'h3', type: 'hist', date: '2026-10-25', read: 4, img: 4,
-      ro: { title: 'Mărțișorul: tradiția care călătorește cu moldovenii', lead: 'Firul alb-roșu legat la 1 martie se poartă astăzi de la Chișinău până la Roma și Toronto.', caption: 'Mărțișor — ilustrație', author: 'Redacția CMM',
-        body: ['La începutul primăverii, moldovenii își dăruiesc mărțișoare — un șnur alb-roșu, adesea cu un mic obiect legat de el. Se poartă în piept sau la mână, ca urare de sănătate și noroc.', 'Obiceiul este cunoscut în mai multe țări din regiune. În 2017, practicile culturale legate de 1 martie au fost incluse de UNESCO în Lista reprezentativă a patrimoniului cultural imaterial, la propunerea comună a Bulgariei, Macedoniei de Nord, Moldovei și României.', 'În diasporă, mărțișorul a devenit un semn de recunoaștere: comunitățile moldovenești organizează târguri și îl dăruiesc colegilor și vecinilor.'],
-        quote: 'În diasporă, mărțișorul a devenit un semn de recunoaștere.', sources: ['UNESCO — Practici culturale asociate zilei de 1 martie (2017)'] },
-      ru: { title: 'Мэрцишор: традиция, которая путешествует с молдаванами', lead: 'Бело-красную нить, которую повязывают 1 марта, сегодня носят от Кишинёва до Рима и Торонто.', caption: 'Мэрцишор — иллюстрация', author: 'Редакция CMM',
-        body: ['В начале весны молдаване дарят друг другу мэрцишоры — бело-красный шнурок, часто с маленькой подвеской. Его носят на груди или на руке как пожелание здоровья и удачи.', 'Обычай известен в нескольких странах региона. В 2017 году культурные практики, связанные с 1 марта, были внесены ЮНЕСКО в Репрезентативный список нематериального культурного наследия по совместной заявке Болгарии, Северной Македонии, Молдовы и Румынии.', 'В диаспоре мэрцишор стал знаком узнавания: молдавские общины устраивают ярмарки и дарят его коллегам и соседям.'],
-        quote: 'В диаспоре мэрцишор стал знаком узнавания.', sources: ['ЮНЕСКО — Культурные практики, связанные с 1 марта (2017)'] },
-      en: { title: 'Mărțișor: the tradition that travels with Moldovans', lead: 'The red-and-white thread tied on 1 March is now worn from Chișinău to Rome and Toronto.', caption: 'Mărțișor — illustration', author: 'CMM editorial team',
-        body: ['At the start of spring, Moldovans give each other mărțișor — a red-and-white cord, often with a small charm tied to it. It is worn on the chest or wrist as a wish for health and luck.', 'The custom is known in several countries of the region. In 2017 UNESCO inscribed the cultural practices associated with 1 March on the Representative List of the Intangible Cultural Heritage, following a joint nomination by Bulgaria, North Macedonia, Moldova and Romania.', 'In the diaspora, mărțișor has become a sign of recognition: Moldovan communities hold fairs and give it to colleagues and neighbours.'],
-        quote: 'In the diaspora, mărțișor has become a sign of recognition.', sources: ['UNESCO — Cultural practices associated to the 1st of March (2017)'] } }
+  // Articole publicate pe traditia.md — card cu anunț și link spre original.
+  const EXT = [
+    { id: 'x-r1', date: '2026-11-02', a: 'renita',
+      ro: { url: 'https://traditia.md/ro/de-ce-avem-nevoie-de-congresul-mondial-al-moldovenilor/', title: 'De ce avem nevoie de Congresul Mondial al Moldovenilor?', lead: 'Disputele politice și identitare ne îndepărtează de problemele reale ale țării. Congresul poate deveni un loc de dialog între cei de acasă și cei plecați.' },
+      ru: { url: 'https://traditia.md/zachem-nam-nuzhen-vsemirnyj-kongress-moldavan/', title: 'Зачем нам нужен Всемирный конгресс молдаван?', lead: 'Споры о политике и идентичности уводят страну от её настоящих проблем. Конгресс может стать местом разговора тех, кто дома, и тех, кто уехал.' } },
+    { id: 'x-r2', date: '2026-09-24', a: 'renita',
+      ro: { url: 'https://traditia.md/ro/diaspora-laboratorul-unei-noi-moldove/', title: 'Diaspora – laboratorul unei noi Moldove', lead: 'Diaspora fie pierde legătura cu țara, fie găsește forme noi de apartenență. Depinde de ce le poate oferi Moldova celor plecați.' },
+      ru: { url: 'https://traditia.md/diaspora-laboratoriya-novoj-moldovy/', title: 'Диаспора – лаборатория новой Молдовы', lead: 'Диаспора либо теряет связь со страной, либо находит новые формы принадлежности. Всё зависит от того, что Молдова может предложить уехавшим.' } },
+    { id: 'x-c1', date: '2026-11-10', a: 'chub',
+      ru: { url: 'https://traditia.md/moldavane-sobirayutsya-na-vsemirnyj-kongress/', title: 'Молдаване собираются на всемирный конгресс', lead: 'Время до конгресса стоит потратить на разговор об идентичности, государственности, роли диаспоры и причинах оттока населения.' } },
+    { id: 'x-c2', date: '2026-09-15', a: 'chub',
+      ru: { url: 'https://traditia.md/patrioticheskij-gid-po-obolvanivaniyu-shkolnikov/', title: '«Патриотический» гид по оболваниванию школьников', lead: 'Разбор пособия, которое предлагает встраивать «национальные ценности» в школьные предметы.' } },
+    { id: 'x-r3', date: '2026-08-24', a: 'renita',
+      ro: { url: 'https://traditia.md/ro/istoria-moldovei-stearsa-din-scoli/', title: 'Istoria Moldovei, ștearsă din școli?', lead: 'Despre proiectul de curriculum la istorie planificat pentru 2027 și criticile istoricilor și analiștilor.' },
+      ru: { url: 'https://traditia.md/istoriya-moldovy-von-iz-shkolnoj-programmy/', title: 'История Молдовы – вон из школьной программы!?', lead: 'О проекте школьной программы по истории на 2027 год и о критике историков и аналитиков.' } },
+    { id: 'x-r4', date: '2026-07-22', a: 'renita',
+      ro: { url: 'https://traditia.md/ro/cine-are-dreptul-sa-mi-spuna-cine-sunt/', title: 'Cine are dreptul să-mi spună cine sunt?', lead: 'Statul poate combate ingerințele străine, dar nu trebuie să transforme identitatea cetățenilor într-o problemă de securitate.' },
+      ru: { url: 'https://traditia.md/kto-imeet-pravo-govorit-mne-kto-ya-takoj/', title: 'Кто имеет право говорить мне, кто я такой?', lead: 'Государство может бороться с внешним вмешательством, но не должно превращать идентичность граждан в вопрос безопасности.' } },
+    { id: 'x-c3', date: '2026-07-15', a: 'chub',
+      ru: { url: 'https://traditia.md/otmena-moldovy/', title: 'Отмена Молдовы', lead: 'О споре вокруг слов посла Германии о праве людей самим определять свою национальность и язык.' } }
   ];
 
+  const VIDEO = 'https://www.privesc.eu/arhiva/112572/Conferinta-de-presa-organizata-de-Asociatia-Obsteasca--Congresul-Mondial-al-Moldovenilor--cu-tema--Putem-gandi-diferit--dar-trebuie-sa-pastram-impreun';
+
+  const build = () => {
+    const M = window.CMM_MAT;
+    const words = x => [x.lead, ...x.body.map(b => b.t)].join(' ').split(/\s+/).length;
+    const loc = (src, extra) => {
+      const o = {};
+      ['ro', 'ru', 'en'].forEach(l => {
+        const x = src[l] || src.ro, own = !!src[l];
+        o[l] = { ...x, place: { ro: 'Chișinău', ru: 'Кишинёв', en: 'Chișinău' }[l], orig: own ? null : 'ro', ...(extra ? extra(l) : {}) };
+      });
+      return o;
+    };
+    const mk = (id, type, date, extra) => ({ id, type, date, read: Math.max(1, Math.round(words(M[id].ro) / 200)), ...loc(M[id], extra) });
+    const P = [
+      { ...mk('apel', 'pos', '2026-11-05', l => ({ lead: (M.apel[l].body.find(x => x.k === 'p') || {}).t })), apel: true },
+      mk('d1030', 'pos', '2026-10-30'),
+      mk('d0713', 'pos', '2026-07-13'),
+      { ...mk('pr1105', 'press', '2026-11-05'), img: 4, video: VIDEO },
+      { ...mk('pr0603', 'press', '2026-06-03'), img: 3 },
+      { ...mk('pub-ciurea', 'pub', '', l => ({ author: AUTH.ciurea[l], lead: {
+          ro: 'Marile adunări din 1917, 1965 și 1989 au format conștiința națională a moldovenilor. Un nou congres ar trebui să construiască punți între toți cei care se consideră moldoveni.',
+          ru: 'Большие собрания 1917, 1965 и 1989 годов сформировали национальное самосознание молдаван. Новый конгресс должен навести мосты между всеми, кто считает себя молдаванами.',
+          en: 'The great assemblies of 1917, 1965 and 1989 shaped the national consciousness of Moldovans. A new congress should build bridges between all who consider themselves Moldovan.' }[l] })), a: 'ciurea' },
+      ...EXT.map(e => {
+        const o = { id: e.id, type: 'pub', date: e.date, ext: true, a: e.a };
+        ['ro', 'ru', 'en'].forEach(l => {
+          const k = e[l] ? l : (l === 'en' && e.ro ? 'ro' : (e.ro ? 'ro' : 'ru'));
+          o[l] = { ...e[k], orig: k, author: AUTH[e.a][l], body: [] };
+        });
+        return o;
+      })
+    ];
+    P.sort((a, b) => (b.date || '9').localeCompare(a.date || '9'));
+    return P;
+  };
+
+  // Apelul: blocul de pe prima pagină și pagina separată.
+  const AP = {
+    ro: { qo: '„', qc: '”', band: 'Apel către moldovenii secolului XXI', duty: 'Noi suntem datori să păstrăm Moldova, și nimeni nu o va face în locul nostru.',
+      kicker: 'Apel', date: 'Chișinău, 5 noiembrie 2026', by: 'Comitetul organizatoric al Congresului Mondial al Moldovenilor',
+      full: 'Citește apelul integral', all: 'Toate documentele', read: 'min de citit', note: '',
+      sign: 'Semnat', other: 'Alte documente ale Comitetului', share: 'Distribuie apelul' },
+    ru: { qo: '«', qc: '»', band: 'Обращение к молдаванам XXI века', duty: 'Мы обязаны сохранить Молдову, и никто не сделает этого за нас.',
+      kicker: 'Обращение', date: 'Кишинёв, 5 ноября 2026', by: 'Организационный комитет Всемирного конгресса молдаван',
+      full: 'Читать обращение полностью', all: 'Все документы', read: 'мин чтения', note: '',
+      sign: 'Подписано', other: 'Другие документы Комитета', share: 'Поделиться обращением' },
+    en: { qo: '“', qc: '”', band: 'Appeal to the Moldovans of the 21st Century', duty: 'We are duty-bound to preserve Moldova, and no one will do it for us.',
+      kicker: 'Appeal', date: 'Chișinău, 5 November 2026', by: 'Organising Committee of the World Congress of Moldovans',
+      full: 'Read the full appeal', all: 'All documents', read: 'min read', note: 'Unofficial translation. The original texts are in Moldovan and Russian.',
+      sign: 'Signed', other: 'More documents from the Committee', share: 'Share the appeal' }
+  };
+
   const apply = () => {
-    if (!window.TM) return setTimeout(apply, 20);
-    window.TM.BLOG = P;
-    Object.keys(UI).forEach(l => { window.TM.T[l].blog = UI[l]; window.TM.T[l].nav.blog = UI[l].nav; });
+    if (!window.TM || !window.CMM_MAT) return setTimeout(apply, 20);
+    window.TM.BLOG = build();
+    window.TM.VIDEO = VIDEO;
+    Object.keys(UI).forEach(l => { window.TM.T[l].blog = UI[l]; window.TM.T[l].nav.blog = UI[l].nav; window.TM.T[l].ap = AP[l]; });
   };
   apply();
 })();
