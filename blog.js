@@ -17,7 +17,7 @@
       ai: 'Ilustrație generată cu inteligență artificială', photo: 'Foto', srcT: 'Surse', by: 'Autor',
       video: 'Înregistrarea conferinței de presă', videoS: 'privesc.eu · Agenția IPN',
       ext: 'Citește pe traditia.md', extS: 'Articolul se deschide pe site-ul sursă',
-      orig: { ro: 'în limba moldovenească', ru: 'на русском языке' }, origL: { ro: 'MD', ru: 'RU' },
+      orig: { ro: 'în limba moldovenească', ru: 'în limba rusă' }, origL: { ro: 'MD', ru: 'RU' },
       origNote: 'Textul este disponibil în limba originalului.',
       more: { pos: 'Alte documente', press: 'Alte comunicate', pub: 'Alte publicații' }
     },
@@ -114,11 +114,14 @@
           ru: 'Большие собрания 1917, 1965 и 1989 годов сформировали национальное самосознание молдаван. Новый конгресс должен навести мосты между всеми, кто считает себя молдаванами.',
           en: 'The great assemblies of 1917, 1965 and 1989 shaped the national consciousness of Moldovans. A new congress should build bridges between all who consider themselves Moldovan.' }[l] })), a: 'ciurea' },
       ...EXT.map(e => {
-        const o = { id: e.id, type: 'pub', date: e.date, ext: true, a: e.a };
+        const A = (window.CMM_ART || {})[e.id] || {};
+        const o = { id: e.id, type: 'pub', date: e.date, a: e.a };
         ['ro', 'ru', 'en'].forEach(l => {
-          const k = e[l] ? l : (l === 'en' && e.ro ? 'ro' : (e.ro ? 'ro' : 'ru'));
-          o[l] = { ...e[k], orig: k, author: AUTH[e.a][l], body: [] };
+          const k = (l !== 'en' && A[l]) ? l : (A.ro ? 'ro' : 'ru');
+          const src = A[k] || { body: [] };
+          o[l] = { title: src.title || e[k].title, lead: src.sub || e[k].lead, orig: k === l ? null : k, author: AUTH[e.a][l], body: src.body };
         });
+        o.read = Math.max(1, Math.round([o.ro.lead, ...o.ro.body.map(b => b.t)].join(' ').split(/\s+/).length / 200));
         return o;
       })
     ];
