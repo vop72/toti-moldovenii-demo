@@ -11,14 +11,14 @@
 <title>CMM.md — Congresul Mondial al Moldovenilor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@300;400;500;600&display=swap">
-<script src="content.js?v=cmm7"></script>
-<script src="numbers.js?v=cmm7"></script>
-<script src="congress.js?v=cmm7"></script>
-<script src="group.js?v=cmm7"></script>
-<script src="donate.js?v=cmm7"></script>
-<script src="materials.js?v=cmm7"></script>
-<script src="blog.js?v=cmm7"></script>
-<script src="image-slot.js?v=cmm7"></script>
+<script src="content.js?v=cmm8"></script>
+<script src="numbers.js?v=cmm8"></script>
+<script src="congress.js?v=cmm8"></script>
+<script src="group.js?v=cmm8"></script>
+<script src="donate.js?v=cmm8"></script>
+<script src="materials.js?v=cmm8"></script>
+<script src="blog.js?v=cmm8"></script>
+<script src="image-slot.js?v=cmm8"></script>
 <style>
 body{margin:0;background:#FBFAF8;color:#1A2440;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#A3182B;text-underline-offset:3px}
@@ -49,10 +49,23 @@ button,input,textarea{font-family:inherit}
     </sc-if>
     <div style="display:flex; align-items:center; gap:clamp(4px,1.4cqi,14px); margin-left:{{ langMargin }};">
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
-      <div role="group" aria-label="Language" style="display:flex; gap:2px;">
-        <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
-          <button onClick="{{ l.go }}" aria-pressed="{{ l.pressed }}" style="min-width:32px; min-height:36px; padding:0 4px; border:0; background:none; cursor:pointer; font-size:13px; font-weight:600; letter-spacing:.04em; color:{{ l.fg }}; text-decoration:{{ l.deco }}; text-underline-offset:6px; text-decoration-thickness:2px; text-decoration-color:{{ l.uline }};">{{ l.code }}</button>
-        </sc-for>
+      <div style="position:relative;">
+        <button onClick="{{ toggleLang }}" aria-haspopup="listbox" aria-expanded="{{ langExpanded }}" aria-label="Language" style="display:flex; align-items:center; gap:7px; min-height:40px; padding:0 10px 0 12px; border:1px solid #D8D4CC; border-radius:2px; background:transparent; color:inherit; cursor:pointer; font-size:13px; font-weight:600; letter-spacing:.06em;" style-hover="border-color:#1A2440;">
+          <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.2"></circle><path d="M1.6 8 H14.4 M8 1.4 C10.2 3.6 10.2 12.4 8 14.6 M8 1.4 C5.8 3.6 5.8 12.4 8 14.6" fill="none" stroke="currentColor" stroke-width="1.2"></path></svg>
+          {{ langCode }}
+          <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true" style="transform:rotate({{ langRot }}); transition:transform .2s;"><path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        </button>
+        <sc-if value="{{ langOpen }}" hint-placeholder-val="{{ false }}">
+          <div role="listbox" aria-label="Language" style="position:absolute; right:0; top:calc(100% + 8px); min-width:180px; padding:6px; background:#FFFFFF; border:1px solid #E4E1DB; border-radius:2px; box-shadow:0 14px 34px rgba(26,36,64,.14); z-index:40;">
+            <sc-for list="{{ langs }}" as="l" hint-placeholder-count="3">
+              <button role="option" onClick="{{ l.go }}" aria-selected="{{ l.pressed }}" style="width:100%; display:flex; align-items:center; gap:12px; min-height:40px; padding:0 12px; border:0; border-radius:2px; background:{{ l.optBg }}; color:#1A2440; cursor:pointer; text-align:left; font-size:14px;" style-hover="background:#F3F0EA;">
+                <span style="width:26px; font-size:12px; font-weight:700; letter-spacing:.06em; color:{{ l.optCode }};">{{ l.code }}</span>
+                <span style="flex:1; font-weight:{{ l.optW }};">{{ l.name }}</span>
+                <span style="color:#A3182B; font-size:13px;">{{ l.check }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
       </div>
       </sc-if>
       <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
@@ -1172,8 +1185,10 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onResize); this.onResize();
     this.onScroll = () => { const sc = window.scrollY > 40; if (sc !== this.state.scrolled) this.setState({ scrolled: sc }); };
     window.addEventListener('scroll', this.onScroll, { passive: true }); this.onScroll();
+    this.onDocClick = e => { if (this.state.langOpen && !(e.target.closest && e.target.closest('[aria-haspopup="listbox"], [role="listbox"]'))) this.setState({ langOpen: false }); };
+    document.addEventListener('click', this.onDocClick);
   }
-  componentWillUnmount() { clearInterval(this.tick); clearInterval(this.poll); window.removeEventListener('message', this.onMsg); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); }
+  componentWillUnmount() { clearInterval(this.tick); clearInterval(this.poll); window.removeEventListener('message', this.onMsg); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('click', this.onDocClick); }
   componentDidUpdate(pp, ps) {
     const p = this.props, s = {};
     if (pp.page !== p.page) s.page = null;
@@ -1185,7 +1200,7 @@ class Component extends DCLogic {
   postSel() { if (this.mapEl && this.mapEl.contentWindow) this.mapEl.contentWindow.postMessage({ type: 'tm-select', id: this.state.sel }, '*'); }
   openPost(id) { this.setState({ page: 'post', post: id, menu: false, copied: null }); setTimeout(() => window.scrollTo({ top: 0 }), 30); }
   go(page, hash) {
-    this.setState({ page, menu: false });
+    this.setState({ page, menu: false, langOpen: false });
     setTimeout(() => {
       const el = hash && document.getElementById(hash);
       window.scrollTo({ top: el ? el.getBoundingClientRect().top + window.scrollY - 20 : 0, behavior: el ? 'smooth' : 'auto' });
@@ -1274,7 +1289,8 @@ class Component extends DCLogic {
       toggleMenu: () => this.setState(s => ({ menu: !s.menu })),
       navItems: ['home', 'about', 'congress', 'communities', 'numbers', 'blog'].map(k => { const on = k === page || (k === 'blog' && (page === 'post' || page === 'apel')); return { label: t.nav[k], go: () => { if (k === 'blog') this.setState({ btype: 'all' }); this.go(k); }, current: on ? 'page' : 'false', weight: on ? 600 : 400, line: on ? (clear ? '#FFFFFF' : C.blue) : 'transparent' }; }),
       ...this.blogVals(t, lang, loc, page, mob || st.narrow),
-      langs: ['ro', 'ru', 'en'].map(l => ({ code: l === 'ro' ? 'MD' : l.toUpperCase(), mbg: l === lang ? '#1A2440' : 'transparent', mfg: l === lang ? '#fff' : '#1A2440', go: () => this.setState({ lang: l }), pressed: l === lang ? 'true' : 'false', fg: clear ? (l === lang ? '#FFFFFF' : 'rgba(255,255,255,.7)') : (l === lang ? C.ink : C.muted), uline: clear ? '#FFFFFF' : C.blue, deco: l === lang ? 'underline' : 'none' })),
+      langOpen: !!st.langOpen, langExpanded: st.langOpen ? 'true' : 'false', langRot: st.langOpen ? '180deg' : '0deg', langCode: lang === 'ro' ? 'MD' : lang.toUpperCase(), toggleLang: () => this.setState(s => ({ langOpen: !s.langOpen })),
+      langs: ['ro', 'ru', 'en'].map(l => ({ code: l === 'ro' ? 'MD' : l.toUpperCase(), name: { ro: 'Moldovenească', ru: 'Русский', en: 'English' }[l], optBg: l === lang ? '#F7F4EE' : 'transparent', optCode: l === lang ? '#A3182B' : '#8A8F97', optW: l === lang ? 600 : 400, check: l === lang ? '✓' : '', mbg: l === lang ? '#1A2440' : 'transparent', mfg: l === lang ? '#fff' : '#1A2440', go: () => this.setState({ lang: l, langOpen: false }), pressed: l === lang ? 'true' : 'false', fg: clear ? (l === lang ? '#FFFFFF' : 'rgba(255,255,255,.7)') : (l === lang ? C.ink : C.muted), uline: clear ? '#FFFFFF' : C.blue, deco: l === lang ? 'underline' : 'none' })),
       views: [['desktop', 'Desktop'], ['mobile', 'Mobile']].map(([k, l]) => ({ label: l, go: () => this.setState({ view: k, menu: false }), bg: k === view ? '#FFFFFF' : 'transparent', fg: k === view ? C.ink : '#FFFFFF' })),
       statsPrev: () => { const el = document.querySelector('.tm-scroll'); if (el) el.scrollBy({ left: -el.clientWidth * .8, behavior: 'smooth' }); },
       statsNext: () => { const el = document.querySelector('.tm-scroll'); if (el) el.scrollBy({ left: el.clientWidth * .8, behavior: 'smooth' }); },
@@ -1289,7 +1305,7 @@ class Component extends DCLogic {
       aboutPillars: t.about.pil.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       pillars: t.pillars.items.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       why: t.congress.why.map((w, i) => ({ ...w, n: '0' + (i + 1) })),
-      mapMini: `map.html?v=cmm7&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm7&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm7&theme=b&mode=choro&lang=${lang}`,
+      mapMini: `map.html?v=cmm8&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm8&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm8&theme=b&mode=choro&lang=${lang}`,
       mapRef: el => { this.mapEl = el; }, onMapLoad: () => this.postSel(),
       notJoined: !st.joined, joined: st.joined, onJoin: e => { e.preventDefault(); this.setState({ joined: true }); },
       notSent: !st.sent, sent: st.sent, onReg: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),
