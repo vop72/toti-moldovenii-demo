@@ -11,14 +11,14 @@
 <title>CMM.md — Congresul Mondial al Moldovenilor</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@300;400;500;600&display=swap">
-<script src="content.js?v=cmm11"></script>
-<script src="numbers.js?v=cmm11"></script>
-<script src="congress.js?v=cmm11"></script>
-<script src="group.js?v=cmm11"></script>
-<script src="donate.js?v=cmm11"></script>
-<script src="materials.js?v=cmm11"></script>
-<script src="blog.js?v=cmm11"></script>
-<script src="image-slot.js?v=cmm11"></script>
+<script src="content.js?v=cmm12"></script>
+<script src="numbers.js?v=cmm12"></script>
+<script src="congress.js?v=cmm12"></script>
+<script src="group.js?v=cmm12"></script>
+<script src="donate.js?v=cmm12"></script>
+<script src="materials.js?v=cmm12"></script>
+<script src="blog.js?v=cmm12"></script>
+<script src="image-slot.js?v=cmm12"></script>
 <style>
 body{margin:0;background:#FBFAF8;color:#1A2440;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#A3182B;text-underline-offset:3px}
@@ -1177,9 +1177,39 @@ const C = { ink: '#1A2440', paper: '#FFFFFF', blue: '#A3182B', muted: '#555E72' 
 
 class Component extends DCLogic {
   state = { page: null, lang: null, view: null, menu: false, now: Date.now(), sel: 'padova', q: '', region: 'all', role: 0, sent: false, joined: false, ready: !!window.TM };
+  readHash() {
+    const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
+    const r = { page: 'home', post: null, lang: 'ro' };
+    if (['ro', 'md', 'ru', 'en'].includes(parts[0])) { r.lang = parts[0] === 'md' ? 'ro' : parts[0]; parts.shift(); }
+    const PAGES = ['home', 'about', 'apel', 'blog', 'communities', 'congress', 'donate', 'group', 'numbers'];
+    const B = (window.TM && window.TM.BLOG) || [];
+    if (parts[0] === 'post' && parts[1]) { r.page = 'post'; r.post = parts[1]; }
+    else if (PAGES.includes(parts[0])) r.page = parts[0];
+    else if (parts[0] && B.some(p => p.id === parts[0])) { r.page = 'post'; r.post = parts[0]; }
+    return r;
+  }
+  urlOf(page, post, lang) {
+    let h = page === 'post' ? 'post/' + post : (page === 'home' ? '' : page);
+    if (lang && lang !== 'ro') h = lang + (h ? '/' + h : '');
+    return h ? '#' + h : location.pathname + location.search;
+  }
+  syncUrl() {
+    const st = this.state, p = this.props;
+    const url = this.urlOf(st.page || p.page || 'home', st.post, st.lang || p.lang || 'ro');
+    if ((url.startsWith('#') ? url : '') === location.hash) return;
+    try { history.replaceState({ y: window.scrollY }, ''); history.pushState({ y: 0 }, '', url); } catch (e) {}
+  }
   componentDidMount() {
+    try { history.scrollRestoration = 'manual'; } catch (e) {}
+    if (location.hash) this.setState(this.readHash());
+    this.onPop = e => {
+      const y = (e.state && e.state.y) || 0;
+      this.fromUrl = true;
+      this.setState({ ...this.readHash(), menu: false, langOpen: false, copied: null }, () => { this.fromUrl = false; setTimeout(() => window.scrollTo({ top: y }), 30); });
+    };
+    window.addEventListener('popstate', this.onPop);
     this.tick = setInterval(() => this.setState({ now: Date.now() }), 1000);
-    if (!window.TM) this.poll = setInterval(() => { if (window.TM) { clearInterval(this.poll); this.setState({ ready: true }); } }, 50);
+    if (!window.TM) this.poll = setInterval(() => { if (window.TM) { clearInterval(this.poll); this.setState(location.hash ? { ready: true, ...this.readHash() } : { ready: true }); } }, 50);
     this.onMsg = e => { if (e.data && e.data.type === 'tm-pick') this.setState({ sel: e.data.id }); };
     window.addEventListener('message', this.onMsg);
     this.onResize = () => { const n = window.innerWidth < 1360; if (n !== this.state.narrow) this.setState({ narrow: n }); };
@@ -1189,14 +1219,17 @@ class Component extends DCLogic {
     this.onDocClick = e => { if (this.state.langOpen && !(e.target.closest && e.target.closest('[aria-haspopup="listbox"], [role="listbox"]'))) this.setState({ langOpen: false }); };
     document.addEventListener('click', this.onDocClick);
   }
-  componentWillUnmount() { clearInterval(this.tick); clearInterval(this.poll); window.removeEventListener('message', this.onMsg); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('click', this.onDocClick); }
+  componentWillUnmount() { clearInterval(this.tick); clearInterval(this.poll); window.removeEventListener('message', this.onMsg); window.removeEventListener('resize', this.onResize); window.removeEventListener('scroll', this.onScroll); document.removeEventListener('click', this.onDocClick); window.removeEventListener('popstate', this.onPop); }
   componentDidUpdate(pp, ps) {
     const p = this.props, s = {};
     if (pp.page !== p.page) s.page = null;
     if (pp.lang !== p.lang) s.lang = null;
     if (pp.viewport !== p.viewport) s.view = null;
     if (Object.keys(s).length) this.setState(s);
-    if (ps.sel !== this.state.sel) this.postSel();
+    if (this.lastSel !== this.state.sel) { this.lastSel = this.state.sel; this.postSel(); }
+    const ns = this.state, nav = (ns.page || p.page || 'home') + '|' + ns.post + '|' + (ns.lang || p.lang || 'ro');
+    if (this.lastNav !== undefined && nav !== this.lastNav && !this.fromUrl) this.syncUrl();
+    this.lastNav = nav;
   }
   postSel() { if (this.mapEl && this.mapEl.contentWindow) this.mapEl.contentWindow.postMessage({ type: 'tm-select', id: this.state.sel }, '*'); }
   openPost(id) { this.setState({ page: 'post', post: id, menu: false, copied: null }); setTimeout(() => window.scrollTo({ top: 0 }), 30); }
@@ -1233,7 +1266,7 @@ class Component extends DCLogic {
       goBlog: () => this.go('blog'), goApel: () => this.go('apel'), goPos: () => { this.setState({ btype: 'pos' }); this.go('blog'); },
       pressCols: narrow ? '1fr' : 'minmax(0,1fr) 300px',
       copyLbl: st.copied === 'link' ? bt.copied : bt.copy,
-      copyLink: () => { try { navigator.clipboard.writeText(location.href.split('#')[0] + '#' + (page === 'apel' ? 'apel' : st.post)).then(() => this.setState({ copied: 'link' }), () => {}); } catch (e) {} },
+      copyLink: () => { try { navigator.clipboard.writeText(location.href).then(() => this.setState({ copied: 'link' }), () => {}); } catch (e) {} },
       pPos: false, pPress: false, pPub: false, post: {},
       latest: B.filter(p => !p.apel && !p[lang].orig).slice(0, 3).map(card)
     };
@@ -1306,7 +1339,7 @@ class Component extends DCLogic {
       aboutPillars: t.about.pil.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       pillars: t.pillars.items.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       why: t.congress.why.map((w, i) => ({ ...w, n: '0' + (i + 1) })),
-      mapMini: `map.html?v=cmm11&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm11&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm11&theme=b&mode=choro&lang=${lang}`,
+      mapMini: `map.html?v=cmm12&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm12&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm12&theme=b&mode=choro&lang=${lang}`,
       mapRef: el => { this.mapEl = el; }, onMapLoad: () => this.postSel(),
       notJoined: !st.joined, joined: st.joined, onJoin: e => { e.preventDefault(); this.setState({ joined: true }); },
       notSent: !st.sent, sent: st.sent, onReg: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),
