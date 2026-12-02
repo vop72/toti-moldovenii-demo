@@ -63,7 +63,7 @@
 
   const AUTH = {
     renita: { ro: 'Valeriu Reniță', ru: 'Валериу Реницэ', en: 'Valeriu Reniță' },
-    chub: { ro: 'Dmitri Ciubașenco', ru: 'Дмитрий Чубашенко', en: 'Dmitri Ciubașenco' },
+    chub: { ro: 'Dmitrii Ciubașenco', ru: 'Дмитрий Чубашенко', en: 'Dmitrii Ciubașenco' },
     ciurea: { ro: 'Cornel Ciurea', ru: 'Корнел Чуря', en: 'Cornel Ciurea' }
   };
 
