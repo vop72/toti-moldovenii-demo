@@ -105,6 +105,7 @@
     const mk = (id, type, date, extra) => ({ id, type, date, read: Math.max(1, Math.round(words(M[id].ro) / 200)), ...loc(M[id], extra) });
     const P = [
       { ...mk('apel', 'pos', '2026-11-05', l => ({ lead: (M.apel[l].body.find(x => x.k === 'p') || {}).t })), apel: true },
+      mk('d1210', 'pos', '2026-12-10'),
       mk('d1030', 'pos', '2026-10-30'),
       mk('d0713', 'pos', '2026-07-13'),
       { ...mk('pr1105', 'press', '2026-11-05'), img: 4, photo: 'img/news/ipn-2026-11-05.webp', video: VIDEO },

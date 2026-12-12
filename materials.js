@@ -1,5 +1,145 @@
 /* Materiale reale CMM — generat din documentele primite (02.12.2026) */
 window.CMM_MAT = {
+ "d1210": {
+  "ro": {
+   "title": "Declarația A.O. „Congresul Mondial al Moldovenilor” cu privire la inadmisibilitatea amestecului statului în viața Bisericii Ortodoxe din Moldova",
+   "lead": "Decizia definitivă și irevocabilă a Curții Supreme de Justiție, din 7 decembrie 2026, care conduce la anularea acordurilor dintre Ministerul Culturii și Biserica Ortodoxă din Moldova (Mitropolia Chișinăului și a întregii Moldove), în afara faptului că este pronunțată cu numeroase încălcări procesuale și de drept, depășește evident cadrul unei simple dispute patrimoniale pretins soluționate pe cale judiciară.",
+   "body": [
+    {
+     "k": "p",
+     "t": "Această hotărâre judecătorească care este una strict politică, reprezintă o intervenție periculoasă de o gravitate deosebită a statului în viața internă a Bisericii, care afectează continuitatea istorică și canonică a celei mai numeroase și tradiționale comunități religioase din Republica Moldova."
+    },
+    {
+     "k": "p",
+     "t": "Biserica Ortodoxă din Moldova este moștenitoarea de fapt și de drept firească a vieții duhovnicești și culturale care a dăinuit pe pământul nostru de-a lungul secolelor. Mănăstirile și bisericile cu statut de monument nu sunt simple clădiri aflate în evidența contabilă a statului fiind anterior naționalizate, dar ctitorii zidite și apărate prin jertfa credincioșilor și a clerului moldovenesc, inclusiv în cele mai grele perioade de prigoană și provocări istorice. A lipsi Biserica Ortodoxă din Moldova de dreptul de a-și administra propriile așezăminte istorice ecleziastice înseamnă a rupe legătura vie dintre memoria poporului moldovenesc și credința care l-a format."
+    },
+    {
+     "k": "p",
+     "t": "Potrivit Constituției Republicii Moldova (art. 31) și normelor internaționale privind libertatea religioasă (art. 18 din Declarația Universală a Drepturilor Omului, art. 18 din Pactul Internațional cu privire la drepturile civile și politice, Declarația ONU privind eliminarea tuturor formelor de intoleranță și de discriminare bazate pe religie sau convingere din 1981, art. 9 din Convenția Europeană a Drepturilor Omului și art. 10 din Carta Drepturilor Fundamentale a UE), cultele religioase sunt autonome și separate de stat. Totodată, conform art. 4 al Constituției Republicii Moldova, dispozițiile constituționale privind drepturile și libertățile omului se interpretează și se aplică în concordanță cu Declarația Universală a Drepturilor Omului, cu pactele și cu celelalte tratate la care Republica Moldova este parte. Iar dacă există neconcordanțe între pactele și tratatele privitoare la drepturile fundamentale ale omului la care Republica Moldova este parte și legile ei interne, prioritate au reglementările internaționale."
+    },
+    {
+     "k": "p",
+     "t": "Astfel, prin anularea retroactivă a acordurilor din 2003 și 2008 și prin crearea unui vid juridic în jurul a sute de parohii și 21 de mănăstiri, instituțiile statului și-au depășit rolul de arbitru neutru. Transformarea patrimoniului bisericesc într-o pârghie de presiune administrativă și juridică asupra clerului ortodox și credincioșilor constituie o formă directă de ingerință în organizarea canonică a Bisericii, menită să încurajeze dezbinarea și trecerea forțată a comunităților sub o jurisdicție necanonică, generată și administrată din exteriorul țării noastre."
+    },
+    {
+     "k": "p",
+     "t": "Un șir întreg de acțiuni concertate, de la contestarea în instanță a drepturilor istorice de folosință până la cererile imediate de radiere a înregistrărilor cadastrale, conturează un efort sistematic de slăbire instituțională și patrimonială a Bisericii Ortodoxe din Moldova. O asemenea politică provoacă efortul secular de edificare a lăcașurilor sfinte de către enoriași și ignoră voința majorității covârșitoare a cetățenilor Republicii Moldova, care își regăsesc identitatea spirituală în Biserica lor tradițională, dar și riscă să arunce societatea într-un conflict religios de proporții profund și de durată, cu consecințe imprevizibile pentru liniștea socială, stabilitatea țării și a societății."
+    },
+    {
+     "k": "p",
+     "t": "A.O. „Congresul Mondial al Moldovenilor” solicită instituțiilor statului să revină în matca constituțională a separării cultelor religioase de stat și a respectului față de tradiția istorică și spirituală a poporului moldovenesc, inclusiv:"
+    },
+    {
+     "k": "li",
+     "t": "Să înceteze orice formă de presiune administrativă, juridică sau politică asupra Bisericii Ortodoxe din Moldova, a parohiilor și a mănăstirilor sale."
+    },
+    {
+     "k": "li",
+     "t": "Să respecte principiul autonomiei cultelor religioase și să nu admită folosirea aparatului de stat pentru redistribuirea forțată a lăcașurilor de cult."
+    },
+    {
+     "k": "li",
+     "t": "Să recunoască dreptul istoric și legitim al comunităților ortodoxe din Moldova de a-și păstra lăcașurile, rânduiala canonică și continuitatea spirituală, fără amestec din exterior."
+    },
+    {
+     "k": "sig",
+     "t": "Chișinău, 10 decembrie 2026"
+    }
+   ]
+  },
+  "ru": {
+   "title": "Декларация общественной ассоциации «Всемирный конгресс молдаван» о недопустимости вмешательства государства в жизнь Православной Церкви Молдовы",
+   "lead": "Окончательное и вступившее в законную силу решение Высшей судебной палаты от 7 декабря 2026 года, приведшее к аннулированию соглашений между Министерством культуры и Православной Церковью Молдовы (Митрополией Кишинева и всея Молдовы), помимо того, что было принято с многочисленными процессуальными и правовыми нарушениями, очевидно выходит за рамки простого имущественного спора, якобы получившего разрешение судебным путем.",
+   "body": [
+    {
+     "k": "p",
+     "t": "Данное решение суда имеет сугубо политический характер и представляет собой опасное и особо тяжкое вмешательство государства во внутреннюю жизнь Церкви, затрагивающее историческую и каноническую преемственность традиционной и самой многочисленной религиозной общины Республики Молдова."
+    },
+    {
+     "k": "p",
+     "t": "Православная Церковь Молдовы является де-факто и де-юре естественным продолжателем духовной и культурной жизни, существовавшей на нашей земле на протяжении веков. Монастыри и церкви, имеющие статус памятников, – это не обычные здания, фигурирующие в бухгалтерской отчетности государства, к тому же ранее национализированные, а Божии храмы, построенные и защищенные жертвой молдавских верующих и духовенства, в том числе в самые трудные периоды гонений и исторических испытаний. Лишить Православную Церковь Молдовы права управлять своими собственными историческими церковными строениями означает разорвать живую связь между памятью молдавского народа и верой, которая его сформировала."
+    },
+    {
+     "k": "p",
+     "t": "В соответствии с Конституцией Республики Молдова (ст. 31) и международными нормами о свободе вероисповедания (ст. 18 Всеобщей декларации прав человека, ст. 18 Международного пакта о гражданских и политических правах, Декларации ООН о ликвидации всех форм нетерпимости и дискриминации по признаку религии или убеждений 1981 г., ст. 9 Европейской конвенции о правах человека и ст. 10 Хартии основных прав ЕС), религиозные конфессии являются автономными и отделенными от государства. В то же время, согласно ст. 4 Конституции Республики Молдова, конституционные положения о правах и свободах человека толкуются и применяются в соответствии со Всеобщей декларацией прав человека, конвенциями и другими договорами, участником которых является Республика Молдова. А в случае противоречий между конвенциями и договорами об основных правах человека, участником которых является Республика Молдова, и ее внутренним законодательством, приоритет имеют международные нормы."
+    },
+    {
+     "k": "p",
+     "t": "Таким образом, аннулировав задним числом договоры 2003 и 2008 годов и создав правовой вакуум вокруг сотен приходов и 21 монастыря, государственные институты вышли за рамки своей роли нейтрального арбитра. Превращение церковного наследия в рычаг административного и правового давления на православное духовенство и верующих представляет собой прямую форму вмешательства в каноническое устройство Церкви – вмешательства, направленного на поощрение разобщенности и принудительного перехода общин под неканоническую юрисдикцию, созданную и управляемую из-за пределов нашей страны."
+    },
+    {
+     "k": "p",
+     "t": "Целый ряд согласованных действий – от оспаривания исторических прав пользования в суде до немедленных требований об удалении кадастровых записей – отражают систематические усилия по ослаблению институционального и имущественного положения Православной Церкви Молдовы. Такая политика бросает вызов вековым усилиям прихожан по возведению святых храмов и игнорирует волю подавляющего большинства граждан Республики Молдова, которые обретают духовную идентичность в своей традиционной Церкви, а также рискует ввергнуть общество в религиозный конфликт глубинных и долгосрочных масштабов с непредсказуемыми последствиями для социального мира, стабильности в стране и обществе."
+    },
+    {
+     "k": "p",
+     "t": "Общественная ассоциация «Всемирный конгресс молдаван» призывает государственные институты вернуться к конституционным основам отделения религиозных культов от государства и уважения к историческим и духовным традициям молдавского народа, в том числе:"
+    },
+    {
+     "k": "li",
+     "t": "Прекратить любые формы административного, правового или политического давления на Православную Церковь Молдовы, на её приходы и монастыри."
+    },
+    {
+     "k": "li",
+     "t": "Уважать принцип автономии религиозных конфессий и не допускать использования государственного аппарата для принудительного перераспределения культовых зданий."
+    },
+    {
+     "k": "li",
+     "t": "Признать историческое и законное право православных общин Молдовы на сохранение своих храмов, канонического устройства и духовной преемственности – без какого-либо внешнего вмешательства."
+    },
+    {
+     "k": "sig",
+     "t": "Кишинев, 10 декабря 2026 года"
+    }
+   ]
+  },
+  "en": {
+   "title": "Declaration of the Public Association “Congresul Mondial al Moldovenilor” on the inadmissibility of state interference in the life of the Orthodox Church of Moldova",
+   "lead": "The final and irrevocable decision of the Supreme Court of Justice of 7 December 2026, which leads to the annulment of the agreements between the Ministry of Culture and the Orthodox Church of Moldova (the Metropolis of Chișinău and All Moldova), besides having been delivered with numerous procedural and legal violations, clearly goes beyond the framework of a simple property dispute supposedly settled in court.",
+   "body": [
+    {
+     "k": "p",
+     "t": "This court ruling, which is a strictly political one, is a dangerous and particularly grave intervention of the state in the internal life of the Church, affecting the historical and canonical continuity of the largest and most traditional religious community in the Republic of Moldova."
+    },
+    {
+     "k": "p",
+     "t": "The Orthodox Church of Moldova is, de facto and de jure, the natural heir of the spiritual and cultural life that has endured on our land over the centuries. Monasteries and churches with monument status are not mere buildings on the state's books, previously nationalised, but houses of God built and defended through the sacrifice of Moldovan believers and clergy, including in the hardest times of persecution and historical trial. To deprive the Orthodox Church of Moldova of the right to administer its own historic church establishments is to break the living bond between the memory of the Moldovan people and the faith that shaped it."
+    },
+    {
+     "k": "p",
+     "t": "Under the Constitution of the Republic of Moldova (Art. 31) and international standards on freedom of religion (Art. 18 of the Universal Declaration of Human Rights, Art. 18 of the International Covenant on Civil and Political Rights, the 1981 UN Declaration on the Elimination of All Forms of Intolerance and of Discrimination Based on Religion or Belief, Art. 9 of the European Convention on Human Rights and Art. 10 of the Charter of Fundamental Rights of the EU), religious denominations are autonomous and separate from the state. At the same time, under Art. 4 of the Constitution of the Republic of Moldova, the constitutional provisions on human rights and freedoms are interpreted and applied in accordance with the Universal Declaration of Human Rights and with the covenants and other treaties to which the Republic of Moldova is a party. And where there are inconsistencies between the covenants and treaties on fundamental human rights to which the Republic of Moldova is a party and its domestic laws, international regulations take precedence."
+    },
+    {
+     "k": "p",
+     "t": "Thus, by retroactively annulling the agreements of 2003 and 2008 and by creating a legal vacuum around hundreds of parishes and 21 monasteries, state institutions have overstepped their role as a neutral arbiter. Turning church heritage into a lever of administrative and legal pressure on the Orthodox clergy and believers is a direct form of interference in the canonical organisation of the Church, intended to encourage division and the forced transfer of communities to a non-canonical jurisdiction created and run from outside our country."
+    },
+    {
+     "k": "p",
+     "t": "A whole series of concerted actions, from challenging historical rights of use in court to immediate demands to delete cadastral records, amounts to a systematic effort to weaken the institutional and property position of the Orthodox Church of Moldova. Such a policy defies the centuries-long effort of parishioners to build holy places, ignores the will of the overwhelming majority of citizens of the Republic of Moldova who find their spiritual identity in their traditional Church, and risks plunging society into a deep and lasting religious conflict, with unpredictable consequences for social peace and the stability of the country and of society."
+    },
+    {
+     "k": "p",
+     "t": "The Public Association “Congresul Mondial al Moldovenilor” calls on state institutions to return to the constitutional course of separation of religious denominations from the state and of respect for the historical and spiritual tradition of the Moldovan people, including:"
+    },
+    {
+     "k": "li",
+     "t": "To stop all forms of administrative, legal or political pressure on the Orthodox Church of Moldova, its parishes and monasteries."
+    },
+    {
+     "k": "li",
+     "t": "To respect the principle of autonomy of religious denominations and not to allow the state apparatus to be used for the forced redistribution of places of worship."
+    },
+    {
+     "k": "li",
+     "t": "To recognise the historical and legitimate right of the Orthodox communities of Moldova to keep their places of worship, their canonical order and their spiritual continuity, without outside interference."
+    },
+    {
+     "k": "sig",
+     "t": "Chișinău, 10 December 2026"
+    }
+   ]
+  }
+ },
  "apel": {
   "en": {
    "title": "Appeal to the Moldovans of the 21st Century",

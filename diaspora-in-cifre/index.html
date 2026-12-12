@@ -21,7 +21,7 @@
 <meta property="og:locale" content="ro_MD">
 <meta property="og:image" content="https://vop72.github.io/toti-moldovenii-demo/img/cmm-logo-320.png">
 <script src="support.js"></script>
-<script src="consent.js?v=cmm14"></script>
+<script src="consent.js?v=cmm15"></script>
 </head>
 <body>
 <div id="ssr"><div class="sc-host" data-sc-name="Root"><div data-dc-tpl="14" style="min-height: 100vh; background: rgb(251, 250, 248); padding: 0px;"><div data-dc-tpl="15" style="container-type: inline-size; max-width: none; margin: 0px auto; background: rgb(251, 250, 248); box-shadow: none; overflow: clip; border-radius: 0px;"><header data-dc-tpl="16" data-screen-label="Header" style="position: sticky; top: 0px; background: rgb(251, 250, 248); border-bottom: 1px solid rgb(228, 225, 219); box-shadow: none; color: rgb(26, 36, 64); z-index: 20; transition: background 0.3s, box-shadow 0.3s, border-color 0.3s, color 0.3s;">
@@ -366,16 +366,16 @@
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@300;400;500;600&display=swap">
-<script src="content.js?v=cmm14"></script>
-<script src="numbers.js?v=cmm14"></script>
-<script src="congress.js?v=cmm14"></script>
-<script src="group.js?v=cmm14"></script>
-<script src="donate.js?v=cmm14"></script>
-<script src="materials.js?v=cmm14"></script>
-<script src="blog.js?v=cmm14"></script>
-<script src="legal.js?v=cmm14"></script>
-<script src="routes.js?v=cmm14"></script>
-<script src="image-slot.js?v=cmm14"></script>
+<script src="content.js?v=cmm15"></script>
+<script src="numbers.js?v=cmm15"></script>
+<script src="congress.js?v=cmm15"></script>
+<script src="group.js?v=cmm15"></script>
+<script src="donate.js?v=cmm15"></script>
+<script src="materials.js?v=cmm15"></script>
+<script src="blog.js?v=cmm15"></script>
+<script src="legal.js?v=cmm15"></script>
+<script src="routes.js?v=cmm15"></script>
+<script src="image-slot.js?v=cmm15"></script>
 <style>
 body{margin:0;background:#FBFAF8;color:#1A2440;font-family:'Onest',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:#A3182B;text-underline-offset:3px}
@@ -1792,7 +1792,7 @@ class Component extends DCLogic {
       aboutPillars: t.about.pil.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       pillars: t.pillars.items.map((it, i) => ({ ...it, n: '0' + (i + 1), ...ICONS[['voice', 'link', 'ret'][i]] })),
       why: t.congress.why.map((w, i) => ({ ...w, n: '0' + (i + 1) })),
-      mapMini: `map.html?v=cmm14&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm14&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm14&theme=b&mode=choro&lang=${lang}`,
+      mapMini: `map.html?v=cmm15&theme=b&mode=mini&lang=${lang}`, mapFull: `map.html?v=cmm15&theme=b&mode=full&lang=${lang}`, mapChoro: `map.html?v=cmm15&theme=b&mode=choro&lang=${lang}`,
       mapRef: el => { this.mapEl = el; }, onMapLoad: () => this.postSel(),
       notJoined: !st.joined, joined: st.joined, onJoin: e => { e.preventDefault(); this.setState({ joined: true }); },
       notSent: !st.sent, sent: st.sent, onReg: e => { e.preventDefault(); this.setState({ sent: true }); }, resetForm: () => this.setState({ sent: false }),
