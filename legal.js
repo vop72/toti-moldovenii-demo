@@ -3,10 +3,11 @@
    Sintaxa textelor: '## ' = subtitlu, '- ' = element de listă, restul = paragraf. */
 (function () {
   const ORG = {
-    idno: '[IDNO — se completează]',
-    addr: '[adresa juridică — se completează]',
+    idno: '1026023159267',
+    addr: 'MD-2032, mun. Chișinău, sect. Botanica, str. Burebista 106',
+    tel: '+373 793 66 003',
     email: 'salut@cmm.md',
-    updated: { ro: '2 decembrie 2026', ru: '2 декабря 2026 г.', en: '2 December 2026' }
+    updated: { ro: '12 decembrie 2026', ru: '12 декабря 2026 г.', en: '12 December 2026' }
   };
 
   const T = {
@@ -17,7 +18,7 @@
       pages: {
         privacy: { title: 'Politica de confidențialitate', lead: 'Cum colectăm, folosim și protejăm datele personale ale celor care vizitează CMM.md și ni se alătură.', body: [
           '## 1. Cine suntem',
-          'Operatorul datelor este Asociația Obștească „Congresul Mondial al Moldovenilor” (CMM), IDNO {IDNO}, sediul: {ADDR}, Republica Moldova. Pentru orice întrebare legată de datele personale ne puteți scrie la {EMAIL}.',
+          'Operatorul datelor este Asociația Obștească „Congresul Mondial al Moldovenilor” (CMM), IDNO {IDNO}, sediul: {ADDR}, Republica Moldova. Pentru orice întrebare legată de datele personale ne puteți scrie la {EMAIL} sau suna la {TEL}.',
           'Prelucrăm datele în conformitate cu Legea nr. 195/2024 privind protecția datelor cu caracter personal, aliniată la Regulamentul general privind protecția datelor (UE) 2016/679 (RGPD).',
           '## 2. Ce date colectăm',
           '- Pre-înregistrarea la Congres: nume și prenume, e-mail, țara și orașul de reședință, calitatea în care participați și, opțional, tema pe care vreți s-o ridicați.',
@@ -123,7 +124,7 @@
       pages: {
         privacy: { title: 'Политика конфиденциальности', lead: 'Как мы собираем, используем и защищаем персональные данные посетителей CMM.md и тех, кто к нам присоединяется.', body: [
           '## 1. Кто мы',
-          'Оператор данных — Общественная ассоциация «Congresul Mondial al Moldovenilor» (Всемирный конгресс молдаван, CMM), IDNO {IDNO}, юридический адрес: {ADDR}, Республика Молдова. По любым вопросам о персональных данных пишите на {EMAIL}.',
+          'Оператор данных — Общественная ассоциация «Congresul Mondial al Moldovenilor» (Всемирный конгресс молдаван, CMM), IDNO {IDNO}, юридический адрес: {ADDR}, Республика Молдова. По любым вопросам о персональных данных пишите на {EMAIL} или звоните по телефону {TEL}.',
           'Мы обрабатываем данные в соответствии с Законом № 195/2024 о защите персональных данных, согласованным с Общим регламентом ЕС по защите данных 2016/679 (GDPR).',
           '## 2. Какие данные мы собираем',
           '- Предрегистрация на Конгресс: имя и фамилия, e-mail, страна и город проживания, в каком качестве вы участвуете и, по желанию, тема, которую хотите поднять.',
@@ -229,7 +230,7 @@
       pages: {
         privacy: { title: 'Privacy policy', lead: 'How we collect, use and protect the personal data of people who visit CMM.md and join us.', body: [
           '## 1. Who we are',
-          'The data controller is the non-profit association “Congresul Mondial al Moldovenilor” (World Congress of Moldovans, CMM), IDNO {IDNO}, registered office: {ADDR}, Republic of Moldova. For any question about personal data, write to {EMAIL}.',
+          'The data controller is the non-profit association “Congresul Mondial al Moldovenilor” (World Congress of Moldovans, CMM), IDNO {IDNO}, registered office: {ADDR}, Republic of Moldova. For any question about personal data, write to {EMAIL} or call {TEL}.',
           'We process data in accordance with Law No. 195/2024 on personal data protection, which is aligned with the EU General Data Protection Regulation 2016/679 (GDPR).',
           '## 2. What data we collect',
           '- Congress pre-registration: full name, email, country and city of residence, the capacity in which you take part and, optionally, the issue you want to raise.',
@@ -342,7 +343,7 @@
   const CAT = { nec: ['Necesare', 'Необходимые', 'Necessary'], stat: ['Statistică', 'Статистика', 'Statistics'], mkt: ['Marketing', 'Маркетинг', 'Marketing'] };
   const LI = { ro: 0, ru: 1, en: 2 };
 
-  const fill = s => s.replace(/\{IDNO\}/g, ORG.idno).replace(/\{ADDR\}/g, ORG.addr).replace(/\{EMAIL\}/g, ORG.email);
+  const fill = s => s.replace(/\{IDNO\}/g, ORG.idno).replace(/\{ADDR\}/g, ORG.addr).replace(/\{EMAIL\}/g, ORG.email).replace(/\{TEL\}/g, ORG.tel);
   const parse = arr => arr.map(s => {
     if (s === '{TABLE}') return { k: 'table' };
     if (s === '{BTN}') return { k: 'btn' };
